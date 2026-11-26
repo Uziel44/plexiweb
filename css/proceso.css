@@ -1,0 +1,148 @@
+/* ---------- Página "Cómo trabajamos" (proceso.html) ----------
+   Usa los tokens y botones de style.css. Las clases llevan el prefijo "guia-"
+   porque .proceso ya es la sección de 3 pasos de la home. */
+
+.guia .site-header { border-bottom: 1px solid var(--border); }
+.guia .header-actions { margin-left: auto; }
+
+.guia-ancho {
+  max-width: 940px;
+  margin: 0 auto;
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.guia p { line-height: 1.65; max-width: 68ch; }
+
+/* ---------- Portada: mismo azul que la home, con fotograma fijo (sin video) ---------- */
+.guia-portada {
+  background: linear-gradient(rgb(0 20 80 / 0.28), rgb(0 20 80 / 0.28)), var(--accent) var(--blue-video-still) center / cover;
+  color: #fff;
+  padding: 56px 0 48px;
+}
+.guia-portada :focus-visible { outline-color: #fff; }
+.guia-portada h1 {
+  margin: 0;
+  max-width: 17ch;
+  font-size: clamp(32px, 6vw, 54px);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.guia-bajada { font-size: 18px; margin: 20px 0 0; }
+
+.guia-indice {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px 20px;
+  margin-top: 36px;
+}
+.guia-indice a { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+.guia-indice a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Número de paso: dorado, igual en el índice, la línea y la captura */
+.guia-indice span,
+.guia-num,
+.guia-pin,
+.guia-leyenda li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-weight: 700;
+  line-height: 1;
+}
+.guia-indice span { width: 28px; height: 28px; font-size: 13px; }
+
+/* ---------- Recorrido ---------- */
+.guia-pasos { padding-top: 56px; }
+
+.guia-paso { position: relative; padding: 0 0 64px 64px; }
+/* línea que une un paso con el siguiente */
+.guia-paso:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 38px;
+  bottom: 0;
+  width: 2px;
+  background: var(--border);
+}
+.guia-num { position: absolute; left: 0; top: -2px; width: 38px; height: 38px; font-size: 15px; }
+
+.guia-paso h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; color: var(--accent); }
+.guia-paso h3 { margin: 32px 0 10px; font-size: 17px; line-height: 1.35; text-wrap: balance; }
+.guia-paso p { margin: 0 0 12px; }
+
+.guia .guia-lista { list-style: disc; padding-left: 20px; margin: 0 0 16px; max-width: 66ch; }
+.guia-lista li { line-height: 1.6; margin-bottom: 4px; }
+
+.guia-paso .guia-listo {
+  margin: 24px 0 0;
+  max-width: none;
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-size: 15px;
+}
+
+/* ---------- Esquema de las partes de una web, en el orden en que se recorren ---------- */
+.guia .guia-esqueleto { max-width: 560px; margin: 18px 0 22px; border: 2px solid var(--accent); border-radius: 12px; overflow: hidden; }
+.guia-esqueleto li { display: flex; flex-direction: column; gap: 2px; padding: 14px 18px; line-height: 1.5; border-bottom: 1px dashed var(--border-soft); }
+.guia-esqueleto b { font-size: 15px; }
+.guia-esqueleto span { font-size: 14px; color: var(--ink-soft); }
+/* la portada es el bloque grande y azul; el pie, el oscuro */
+.guia-esqueleto li:first-child { padding-top: 34px; padding-bottom: 34px; background: var(--accent); color: #fff; border-bottom: 0; }
+.guia-esqueleto li:last-child { background: var(--ink); color: #fff; border-bottom: 0; }
+.guia-esqueleto li:first-child span,
+.guia-esqueleto li:last-child span { color: rgb(255 255 255 / 0.85); }
+
+/* ---------- Captura completa de un sitio, desplazable dentro de una ventana ---------- */
+.guia-ventana { max-height: 520px; margin: 18px 0 20px; overflow-y: auto; border: 1px solid var(--border-soft); border-radius: 10px; }
+.guia-lienzo { position: relative; }
+.guia-lienzo img { width: 100%; height: auto; }
+/* marcadores sobre el margen izquierdo de la captura, a la altura de cada sección */
+.guia-pin {
+  position: absolute;
+  left: 3.5%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  font-size: 13px;
+  box-shadow: 0 0 0 2px #fff, 0 3px 8px rgb(0 0 0 / 0.3);
+}
+
+.guia .guia-leyenda { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 28px; margin: 0 0 20px; }
+.guia-leyenda li { display: flex; gap: 12px; align-items: center; font-size: 14px; }
+.guia-leyenda li > span { width: 24px; height: 24px; font-size: 12px; }
+.guia-paso .guia-leyenda p { margin: 0; line-height: 1.5; }
+
+/* ---------- Precios y cierre ---------- */
+.guia .guia-precios { background: var(--bg-alt); text-align: center; }
+.guia-precios .price-card:hover { transform: none; box-shadow: none; }
+.guia-precios .guia-cierre { margin: 32px auto 16px; }
+
+/* ---------- Pantallas angostas ---------- */
+@media (max-width: 720px) {
+  .guia-portada { padding: 40px 0 36px; }
+  .guia-indice { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+
+  .guia-pasos { padding-top: 40px; }
+  .guia-paso { padding: 0 0 48px; }
+  .guia-paso:not(:last-child)::before { display: none; }
+  .guia-num { width: 30px; height: 30px; font-size: 13px; top: 1px; }
+  .guia-paso h2 { padding-left: 42px; font-size: 23px; }
+
+  .guia-ventana { max-height: 420px; }
+  .guia .guia-leyenda { grid-template-columns: 1fr; }
+  .guia-pin { width: 20px; height: 20px; font-size: 11px; box-shadow: 0 0 0 1px #fff; }
+}
+
+/* En celular no entran el nombre y los dos botones: queda el ícono y "Volver" */
+@media (max-width: 560px) {
+  .guia .site-header { gap: 12px; padding-left: 16px; padding-right: 16px; }
+  .guia .header-actions { gap: 8px; }
+  .guia-largo { display: none; }
+  .guia-marca { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
