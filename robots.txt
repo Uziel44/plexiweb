@@ -1,6 +1,5 @@
-Content-Signal: ai-train=yes, search=yes, ai-input=yes
-
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
 
 Sitemap: https://web.plexi.com.ar/sitemap.xml
