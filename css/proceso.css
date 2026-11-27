@@ -74,6 +74,8 @@
 .guia-paso h2 { margin: 0 0 12px; font-size: 28px; line-height: 1.2; color: var(--accent); }
 .guia-paso h3 { margin: 32px 0 10px; font-size: 17px; line-height: 1.35; text-wrap: balance; }
 .guia-paso p { margin: 0 0 12px; }
+/* style.css quita color y subrayado a los enlaces: dentro de un párrafo tienen que verse */
+.guia-paso p a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 
 .guia .guia-lista { list-style: disc; padding-left: 20px; margin: 0 0 16px; max-width: 66ch; }
 .guia-lista li { line-height: 1.6; margin-bottom: 4px; }
