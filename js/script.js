@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCookieBanner();
   initRevealAnimations();
   initParallax(lenis);
+  initShowcaseVideo();
   // Sin await: la web ya está pintada con el HTML; si el panel guardó tarjetas propias, se reemplazan al llegar.
   renderPortfolioFromPanel(portfolioColumns);
 });
@@ -260,6 +261,26 @@ async function renderPortfolioFromPanel(columns) {
   columns.refresh();
   initPortfolioScrollCards();
   window.dispatchEvent(new Event('resize')); // el parallax recalcula con la nueva altura de las columnas
+}
+
+/**
+ * El video de fondo pesa más que todas las capturas juntas: arranca recién cuando llegaron las del
+ * portfolio, para no frenarlas. Si alguna no llega (o quedó lejos de la pantalla y el navegador todavía no
+ * la pidió, como pasa en celular), arranca igual a los 5 segundos. Con movimiento reducido el CSS lo
+ * oculta, así que ni se descarga.
+ */
+function initShowcaseVideo() {
+  const video = document.querySelector('.showcase-video');
+  if (!video || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const start = Date.now();
+  const timer = window.setInterval(() => {
+    // Se buscan en cada vuelta porque renderPortfolioFromPanel puede reemplazarlas.
+    const loaded = Array.from(document.querySelectorAll('.portfolio-card img')).every((img) => img.complete);
+    if (!loaded && Date.now() - start < 5000) return;
+    window.clearInterval(timer);
+    video.play().catch(() => {}); // si el navegador no deja (ahorro de batería), queda el poster
+  }, 250);
 }
 
 /**

@@ -1,3 +1,14 @@
+/* ---------- Letras provisorias ----------
+   Mientras llegan las tipografías de Google se usa una del sistema escalada para que ocupe lo mismo:
+   así el texto no cambia de renglón ni empuja la página cuando se reemplaza. Los porcentajes salen de
+   medir los textos del inicio; si se cambia una tipografía hay que volver a medirlos.
+   Arial: Windows, Mac y iPhone. Roboto: Android. */
+@font-face { font-family: 'Jakarta Arial'; font-weight: 400 500; src: local('Arial'), local('ArialMT'); size-adjust: 105%; ascent-override: 99%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: 'Jakarta Arial'; font-weight: 600 800; src: local('Arial Bold'), local('Arial-BoldMT'); size-adjust: 100%; ascent-override: 104%; descent-override: 22%; line-gap-override: 0%; }
+@font-face { font-family: 'Jakarta Roboto'; font-weight: 400 500; src: local('Roboto'), local('Roboto-Regular'); size-adjust: 105.5%; ascent-override: 98.5%; descent-override: 21%; line-gap-override: 0%; }
+@font-face { font-family: 'Jakarta Roboto'; font-weight: 600 800; src: local('Roboto Bold'), local('Roboto-Bold'); size-adjust: 107%; ascent-override: 97%; descent-override: 20.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Instrument Georgia'; font-style: italic; src: local('Georgia Italic'), local('Georgia-Italic'); size-adjust: 79%; ascent-override: 125.5%; descent-override: 39%; line-gap-override: 0%; }
+
 /* ---------- Reset & tokens ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -19,10 +30,10 @@ html { scroll-behavior: smooth; }
   --ink-faint: #666;
   --border: #e5e5e5;
   --border-soft: #d8d8d8;
-  --font-display: 'Plus Jakarta Sans', sans-serif;
-  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Jakarta Arial', 'Jakarta Roboto', sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'Jakarta Arial', 'Jakarta Roboto', sans-serif;
   /* serif cursiva para destacar una frase dentro de un título */
-  --font-accent: 'Instrument Serif', Georgia, serif;
+  --font-accent: 'Instrument Serif', 'Instrument Georgia', Georgia, serif;
   --max-width: 1160px;
 }
 
