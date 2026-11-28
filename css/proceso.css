@@ -58,6 +58,16 @@
 /* ---------- Recorrido ---------- */
 .guia-pasos { padding-top: 56px; }
 
+/* Antes del paso 1: de qué tipo de web trata el proceso. Alineado con el texto de los pasos. */
+.guia-intro { padding: 0 0 48px 64px; }
+.guia-intro h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.4; text-wrap: balance; }
+.guia-saber summary { padding: 6px 0; cursor: pointer; color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.guia-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+.guia-tipos > div { padding: 18px 20px; border: 1px solid var(--border); border-radius: 12px; }
+.guia-tipos h3 { margin: 0 0 8px; font-size: 17px; color: var(--accent); }
+.guia-tipos p { margin: 0 0 12px; font-size: 15px; }
+.guia-tipos p:last-child { margin-bottom: 0; }
+
 .guia-paso { position: relative; padding: 0 0 64px 64px; }
 /* línea que une un paso con el siguiente */
 .guia-paso:not(:last-child)::before {
@@ -131,6 +141,8 @@
   .guia-indice { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
 
   .guia-pasos { padding-top: 40px; }
+  .guia-intro { padding: 0 0 40px; }
+  .guia-tipos { grid-template-columns: 1fr; }
   .guia-paso { padding: 0 0 48px; }
   .guia-paso:not(:last-child)::before { display: none; }
   .guia-num { width: 30px; height: 30px; font-size: 13px; top: 1px; }
