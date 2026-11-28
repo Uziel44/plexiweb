@@ -559,6 +559,91 @@ section[id] { scroll-margin-top: 80px; }
 
 .price-card .btn { margin-top: 18px; }
 
+/* ---------- Videos (Shorts) ---------- */
+.shorts { padding: 0 60px 70px; }
+
+.shorts-carousel {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.shorts-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+
+.short-card {
+  position: relative;
+  flex: 0 0 260px;
+  aspect-ratio: 9 / 16;
+  scroll-snap-align: start;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+}
+
+.short-link,
+.short-link img,
+.short-card iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.short-link[hidden] { display: none; }
+.short-link img { object-fit: cover; }
+/* hacia adentro: la tarjeta recorta lo que sobresale */
+.short-link:focus-visible { outline-offset: -3px; }
+
+.short-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(0 0 0 / 0.55);
+  color: #fff;
+  font-size: 30px;
+  transition: background-color 0.15s ease;
+}
+.short-link:hover .short-play { background: var(--accent); }
+
+.shorts-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+.shorts-arrow[hidden] { display: none; }
+.shorts-arrow:disabled { opacity: 0.35; cursor: default; }
+.shorts-arrow-prev { left: -22px; }
+.shorts-arrow-next { right: -22px; }
+
+/* En tablet y celular se desliza con el dedo; asoma la tarjeta siguiente. */
+@media (max-width: 900px) {
+  .shorts { padding-left: 24px; padding-right: 24px; }
+  .shorts-arrow { display: none; }
+  .short-card { flex-basis: min(70vw, 260px); }
+}
+
 /* ---------- Testimonials ---------- */
 .testimonials { padding: 20px 60px 70px; }
 

@@ -277,6 +277,65 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
+    <!-- Carrusel de Shorts de YouTube. initShortsCarousel (js/script.js) mezcla el orden en cada visita y
+         carga el reproductor recién al tocar una tarjeta; sin JavaScript son links normales a YouTube.
+         Para sumar un video alcanza con copiar un .short-card y cambiar el id (data-video, href y miniatura).
+         Miniatura: oardefault.jpg (vertical); si ese video no la tiene, maxresdefault.jpg. -->
+    <section class="shorts" id="videos">
+      <h2 class="section-title" data-reveal>Ideas para vender más</h2>
+
+      <div class="shorts-carousel" data-reveal>
+        <button type="button" class="shorts-arrow shorts-arrow-prev" aria-label="Videos anteriores" hidden><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+
+        <div class="shorts-track no-scrollbar">
+          <div class="short-card" data-video="T3S-uIDGdZY">
+            <a class="short-link" href="https://www.youtube.com/shorts/T3S-uIDGdZY" target="_blank" rel="noopener" aria-label="Reproducir: ¿Vender sólo online o abrir locales físicos?">
+              <img src="https://i.ytimg.com/vi/T3S-uIDGdZY/oardefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="WNniEETJBuc">
+            <a class="short-link" href="https://www.youtube.com/shorts/WNniEETJBuc" target="_blank" rel="noopener" aria-label="Reproducir: ¿Ya tenés tu tienda propia?">
+              <img src="https://i.ytimg.com/vi/WNniEETJBuc/oardefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="X0nH69FoMok">
+            <a class="short-link" href="https://www.youtube.com/shorts/X0nH69FoMok" target="_blank" rel="noopener" aria-label="Reproducir: El software es inevitable">
+              <img src="https://i.ytimg.com/vi/X0nH69FoMok/oardefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="OHdkKCF9Qvs">
+            <a class="short-link" href="https://www.youtube.com/shorts/OHdkKCF9Qvs" target="_blank" rel="noopener" aria-label="Reproducir: ¡Ojo! Vender por internet no es solo tener una página web">
+              <img src="https://i.ytimg.com/vi/OHdkKCF9Qvs/oardefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="51e02ymRCSI">
+            <a class="short-link" href="https://www.youtube.com/shorts/51e02ymRCSI" target="_blank" rel="noopener" aria-label="Reproducir: En tu negocio, ¿cuál es tu principal canal de ventas?">
+              <img src="https://i.ytimg.com/vi/51e02ymRCSI/oardefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="bcJn_UyAqlQ">
+            <a class="short-link" href="https://www.youtube.com/shorts/bcJn_UyAqlQ" target="_blank" rel="noopener" aria-label="Reproducir: Por no hacer esto te va mal en los negocios">
+              <img src="https://i.ytimg.com/vi/bcJn_UyAqlQ/maxresdefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="L-CqlPEWJJM">
+            <a class="short-link" href="https://www.youtube.com/shorts/L-CqlPEWJJM" target="_blank" rel="noopener" aria-label="Reproducir: ¿Cómo enfrentás la inteligencia artificial?">
+              <img src="https://i.ytimg.com/vi/L-CqlPEWJJM/maxresdefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+        </div>
+
+        <button type="button" class="shorts-arrow shorts-arrow-next" aria-label="Videos siguientes" hidden><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+    </section>
+
     <section class="testimonials">
       <h2 class="section-title" data-reveal>Lo que dicen nuestros clientes</h2>
 

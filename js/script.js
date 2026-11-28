@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealAnimations();
   initParallax(lenis);
   initShowcaseVideo();
+  initShortsCarousel();
   // Sin await: la web ya está pintada con el HTML; si el panel guardó tarjetas propias, se reemplazan al llegar.
   renderPortfolioFromPanel(portfolioColumns);
 });
@@ -297,6 +298,73 @@ function initPortfolioScrollCards() {
     card.addEventListener('touchend', () => card.classList.remove('is-scrolling'));
     card.addEventListener('touchcancel', () => card.classList.remove('is-scrolling'));
   });
+}
+
+/**
+ * Carrusel de Shorts de YouTube (sección #videos): mezcla las tarjetas en cada visita, carga el
+ * reproductor recién al tocar una (así la página no arranca con 7 reproductores) y deja uno solo activo.
+ */
+function initShortsCarousel() {
+  const track = document.querySelector('.shorts-track');
+  const prev = document.querySelector('.shorts-arrow-prev');
+  const next = document.querySelector('.shorts-arrow-next');
+  if (!track || !prev || !next) return;
+
+  // Mezcla Fisher-Yates: cada orden posible tiene la misma probabilidad.
+  const cards = Array.from(track.children);
+  for (let i = cards.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
+  }
+  track.append(...cards);
+  // Al reordenar, el scroll snap sigue a la tarjeta que estaba primera y el carrusel arrancaría corrido.
+  track.scrollLeft = 0;
+
+  const stop = () => {
+    track.querySelectorAll('iframe').forEach((frame) => {
+      frame.parentElement.querySelector('.short-link').hidden = false;
+      frame.remove();
+    });
+  };
+
+  const play = (card) => {
+    stop();
+    const link = card.querySelector('.short-link');
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${card.dataset.video}?autoplay=1&playsinline=1&rel=0`;
+    frame.title = link.getAttribute('aria-label').replace('Reproducir: ', '');
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    link.hidden = true;
+    card.appendChild(frame);
+    frame.focus();
+  };
+
+  // Abriendo el archivo con doble clic (file://) el reproductor de YouTube da error: queda el link.
+  if (location.protocol !== 'file:') {
+    track.addEventListener('click', (e) => {
+      const link = e.target.closest('.short-link');
+      // Con Ctrl, Cmd o Shift la persona pide abrirlo aparte: se deja pasar.
+      if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      play(link.parentElement);
+    });
+  }
+
+  const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const move = (direction) => track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior });
+  const updateArrows = () => {
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+  };
+
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  track.addEventListener('scroll', updateArrows, { passive: true });
+  window.addEventListener('resize', updateArrows);
+  prev.hidden = false; // vienen ocultas en el HTML: sin JavaScript no harían nada
+  next.hidden = false;
+  updateArrows();
 }
 
 function initMobileNav() {
