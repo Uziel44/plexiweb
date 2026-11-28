@@ -170,6 +170,7 @@
     'precio-dinamico': 'Precios: “Quiero mi sitio dinámico”',
     'precio-reunion': 'Precios: “Coordinar una reunión”',
     'bot-pedidos': '“Quiero mi bot de pedidos”',
+    tipos: 'Página “Tipos de web”',
     otro: 'Otro enlace de WhatsApp',
   };
 

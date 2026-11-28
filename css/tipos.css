@@ -1,0 +1,51 @@
+/* ---------- Página "¿Qué web necesitás?" (tipos-de-web.html) ----------
+   La cabecera, la portada con índice y el cierre usan style.css y proceso.css (clases "guia-"). */
+
+/* Cuadro comparativo: a todo el ancho, con el mismo margen que el encabezado */
+.tipos-cuadro { padding: 56px 60px 8px; }
+.tipos-cuadro h2 { margin: 0 0 18px; font-size: 24px; text-align: center; }
+.tipos-tabla { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 1.5; }
+.tipos-tabla th,
+.tipos-tabla td { padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+.tipos-tabla thead th { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.tipos-tabla tbody th a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Cada tipo */
+.tipo { padding: 48px 0; border-bottom: 1px solid var(--border); }
+.tipo:last-child { border-bottom: 0; }
+.tipo h2 { margin: 0 0 14px; font-size: 28px; line-height: 1.2; color: var(--accent); }
+.tipo p { margin: 0 0 12px; }
+.tipo h3 { margin: 28px 0 12px; font-size: 17px; }
+
+.tipo-ejemplos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.tipo-ejemplos a { display: block; height: 100%; padding-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; transition: border-color 0.15s ease; }
+.tipo-ejemplos a:hover { border-color: var(--accent); }
+/* capturas de toda la página: se ve la parte de arriba */
+.tipo-ejemplos img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-bottom: 1px solid var(--border); }
+.tipo-ejemplos b,
+.tipo-ejemplos span { display: block; padding: 0 14px; line-height: 1.45; }
+.tipo-ejemplos b { margin: 12px 0 4px; font-size: 15px; }
+.tipo-ejemplos span { font-size: 14px; color: var(--ink-soft); }
+
+.tipos-cierre { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+@media (max-width: 1040px) { .tipos-cuadro { padding-left: 24px; padding-right: 24px; } }
+
+/* En celular cada fila del cuadro pasa a ser un bloque, con el nombre de la columna sobre cada dato */
+@media (max-width: 720px) {
+  .tipos-cuadro { padding-top: 40px; }
+  .tipos-tabla thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .tipos-tabla,
+  .tipos-tabla tbody,
+  .tipos-tabla tr,
+  .tipos-tabla th,
+  .tipos-tabla td { display: block; }
+  .tipos-tabla tr { margin-bottom: 14px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .tipos-tabla th,
+  .tipos-tabla td { border-bottom: 0; padding: 6px 16px; }
+  .tipos-tabla tbody th { padding-top: 14px; font-size: 17px; }
+  .tipos-tabla td:last-child { padding-bottom: 14px; }
+  .tipos-tabla td::before { content: attr(data-col); display: block; font-size: 12px; font-weight: 600; color: var(--ink-faint); }
+  .tipo { padding: 36px 0; }
+  .tipo h2 { font-size: 23px; }
+}
