@@ -277,9 +277,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <!-- Carrusel de Shorts de YouTube. initShortsCarousel (js/script.js) mezcla el orden en cada visita y
-         carga el reproductor recién al tocar una tarjeta; sin JavaScript son links normales a YouTube.
-         Los videos se agregan y quitan desde el panel (/admin.html, solapa "Videos"). Esta lista es la de
+    <!-- Carrusel de Shorts de YouTube. initShortsCarousel (js/script.js) carga el reproductor recién al
+         tocar una tarjeta; sin JavaScript son links normales a YouTube.
+         Los videos se agregan, quitan y ordenan desde el panel (/admin.html, solapa "Videos"). Esta lista es la de
          respaldo y la semilla del panel (server/lib/seed-videos.json, tiene que coincidir): una vez que el
          panel guarda un cambio, editarla ya no cambia lo que se ve. -->
     <section class="shorts" id="videos">
@@ -301,6 +301,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
             </a>
           </div>
+          <div class="short-card" data-video="bcJn_UyAqlQ">
+            <a class="short-link" href="https://www.youtube.com/shorts/bcJn_UyAqlQ" target="_blank" rel="noopener" aria-label="Reproducir: Por no hacer esto te va mal en los negocios">
+              <img src="https://i.ytimg.com/vi/bcJn_UyAqlQ/maxresdefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
           <div class="short-card" data-video="X0nH69FoMok">
             <a class="short-link" href="https://www.youtube.com/shorts/X0nH69FoMok" target="_blank" rel="noopener" aria-label="Reproducir: El software es inevitable">
               <img src="https://i.ytimg.com/vi/X0nH69FoMok/oardefault.jpg" alt="" loading="lazy">
@@ -313,21 +319,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
             </a>
           </div>
-          <div class="short-card" data-video="51e02ymRCSI">
-            <a class="short-link" href="https://www.youtube.com/shorts/51e02ymRCSI" target="_blank" rel="noopener" aria-label="Reproducir: En tu negocio, ¿cuál es tu principal canal de ventas?">
-              <img src="https://i.ytimg.com/vi/51e02ymRCSI/oardefault.jpg" alt="" loading="lazy">
-              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
-            </a>
-          </div>
-          <div class="short-card" data-video="bcJn_UyAqlQ">
-            <a class="short-link" href="https://www.youtube.com/shorts/bcJn_UyAqlQ" target="_blank" rel="noopener" aria-label="Reproducir: Por no hacer esto te va mal en los negocios">
-              <img src="https://i.ytimg.com/vi/bcJn_UyAqlQ/maxresdefault.jpg" alt="" loading="lazy">
-              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
-            </a>
-          </div>
           <div class="short-card" data-video="L-CqlPEWJJM">
             <a class="short-link" href="https://www.youtube.com/shorts/L-CqlPEWJJM" target="_blank" rel="noopener" aria-label="Reproducir: ¿Cómo enfrentás la inteligencia artificial?">
               <img src="https://i.ytimg.com/vi/L-CqlPEWJJM/maxresdefault.jpg" alt="" loading="lazy">
+              <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
+            </a>
+          </div>
+          <div class="short-card" data-video="51e02ymRCSI">
+            <a class="short-link" href="https://www.youtube.com/shorts/51e02ymRCSI" target="_blank" rel="noopener" aria-label="Reproducir: En tu negocio, ¿cuál es tu principal canal de ventas?">
+              <img src="https://i.ytimg.com/vi/51e02ymRCSI/oardefault.jpg" alt="" loading="lazy">
               <span class="short-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>
             </a>
           </div>

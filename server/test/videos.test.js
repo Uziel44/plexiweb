@@ -148,6 +148,20 @@ test('remove: 404 si ya no existe; sin videos la landing recibe una lista vacía
   await assert.rejects(store.remove('v_noexiste1'), (e) => e.status === 404);
 });
 
+test('reorder: guarda el nuevo orden, la landing lo recibe y rechaza listas incompletas, repetidas o ajenas', async () => {
+  const { store } = makeStore();
+  const ids = store.view().videos.map((v) => v.id);
+  const reversed = [...ids].reverse();
+  await store.reorder(reversed);
+  assert.deepEqual(store.publicView().videos.map((v) => v.id), reversed);
+  await assert.rejects(store.reorder(reversed.slice(1)), (e) => e.status === 409);
+  await assert.rejects(store.reorder([...reversed.slice(1), reversed[1]]), (e) => e.status === 409);
+  await assert.rejects(store.reorder([...reversed.slice(1), 'v_ajeno0001']), (e) => e.status === 409);
+  await assert.rejects(store.reorder('no-es-lista'), (e) => e.status === 400);
+  await assert.rejects(store.reorder(['../x']), (e) => e.status === 400);
+  assert.deepEqual(store.view().videos.map((v) => v.id), reversed, 'un orden rechazado no cambia nada');
+});
+
 test('máximo de 30 videos y las altas simultáneas no se pisan', async () => {
   const { store } = makeStore();
   const ids = Array.from({ length: 23 }, (_, i) => `video${String(i).padStart(6, '0')}`);
@@ -203,7 +217,7 @@ test('GET /api/videos es público y dice custom:false hasta la primera edición'
 });
 
 test('todas las rutas de videos del panel exigen sesión', async () => {
-  for (const [method, url] of [['GET', '/api/admin/videos'], ['POST', '/api/admin/videos'], ['PUT', '/api/admin/videos/v_x'], ['DELETE', '/api/admin/videos/v_x']]) {
+  for (const [method, url] of [['GET', '/api/admin/videos'], ['POST', '/api/admin/videos'], ['PUT', '/api/admin/videos/v_x'], ['DELETE', '/api/admin/videos/v_x'], ['PUT', '/api/admin/videos-order']]) {
     const res = await send(url, { method, json: method === 'POST' || method === 'PUT' ? {} : undefined, auth: false });
     assert.equal(res.status, 401, `${method} ${url}`);
   }
@@ -220,6 +234,12 @@ test('flujo completo por HTTP: crear, editar, verlo en la landing y borrar', asy
   const pub = await (await send('/api/videos', { auth: false })).json();
   assert.equal(pub.custom, true);
   assert.equal(pub.videos.at(-1).title, 'Editado');
+
+  const ids = pub.videos.map((v) => v.id);
+  const moved = [ids.at(-1), ...ids.slice(0, -1)];
+  assert.equal((await send('/api/admin/videos-order', { method: 'PUT', json: { ids: moved } })).status, 200);
+  assert.equal((await (await send('/api/videos', { auth: false })).json()).videos[0].id, created.id);
+  assert.equal((await send('/api/admin/videos-order', { method: 'PUT', json: { ids: moved.slice(1) } })).status, 409);
 
   assert.equal((await send(`/api/admin/videos/${created.id}`, { method: 'DELETE' })).status, 200);
   assert.equal((await send(`/api/admin/videos/${created.id}`, { method: 'DELETE' })).status, 404);

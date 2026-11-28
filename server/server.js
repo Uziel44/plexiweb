@@ -144,9 +144,13 @@ function createApp({
     await cards.remove(req.params.id);
     res.json({ ok: true });
   });
-  // Videos del carrusel: alta, edición y baja (no hay orden: la web los mezcla).
+  // Videos del carrusel: alta, edición, baja y orden.
   admin.get('/videos', (req, res) => res.json(videos.view()));
   admin.post('/videos', requireJson, jsonBody, async (req, res) => res.status(201).json(await videos.create(req.body)));
+  admin.put('/videos-order', requireJson, jsonBody, async (req, res) => {
+    await videos.reorder(isObject(req.body) ? req.body.ids : undefined);
+    res.json({ ok: true });
+  });
   admin.put('/videos/:id', requireJson, jsonBody, async (req, res) => res.json(await videos.update(req.params.id, req.body)));
   admin.delete('/videos/:id', async (req, res) => {
     await videos.remove(req.params.id);

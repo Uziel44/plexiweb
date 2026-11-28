@@ -2,8 +2,8 @@
 
 // Videos del carrusel de Shorts de la landing (sección #videos). Se guardan en data/videos.json (escritura
 // atómica, una a la vez). Mientras nadie edite nada, videos.json no existe y se muestran los de
-// seed-videos.json (los mismos que trae el HTML de la web). El carrusel los mezcla en cada visita, así que
-// acá no hay orden que editar. Antes de guardar se consulta a YouTube: que el video exista y se pueda insertar.
+// seed-videos.json (los mismos que trae el HTML de la web). La web los muestra en el orden de la lista, que se
+// cambia desde el panel. Antes de guardar se consulta a YouTube: que el video exista y se pueda insertar.
 
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -16,6 +16,7 @@ const TITLE_MAX = 100; // el máximo de un título en YouTube
 const LINK_MAX = 300;
 const TIMEOUT_MS = 6000;
 const YOUTUBE_ID = /^[\w-]{11}$/;
+const VIDEO_ID = /^v_[a-z0-9]{4,20}$/;
 
 const invalid = (message, field) => new AdminError(400, 'dato_invalido', message, field);
 const unreachable = () => new AdminError(503, 'youtube_no_responde', 'No pudimos consultar a YouTube. Probá de nuevo en un momento.', 'link');
@@ -173,6 +174,19 @@ function createVideoStore({ dataDir, seedPath = path.join(__dirname, 'seed-video
         if (index === -1) throw notFound();
         videos.splice(index, 1);
         return { videos, result: undefined };
+      }),
+
+    // `ids` tiene que ser exactamente los videos actuales, en el nuevo orden.
+    reorder: (ids) =>
+      mutate((videos) => {
+        if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string' || !VIDEO_ID.test(id))) {
+          throw invalid('Orden inválido.');
+        }
+        const byId = new Map(videos.map((video) => [video.id, video]));
+        if (ids.length !== videos.length || new Set(ids).size !== ids.length || ids.some((id) => !byId.has(id))) {
+          throw new AdminError(409, 'lista_desactualizada', 'La lista cambió mientras la editabas. La actualizamos: probá de nuevo.');
+        }
+        return { videos: ids.map((id) => byId.get(id)), result: undefined };
       }),
   };
 }

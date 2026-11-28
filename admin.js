@@ -554,7 +554,7 @@
     });
   }
 
-  // ---- Videos del carrusel (GET/POST/PUT/DELETE /api/admin/videos). No hay orden: la web los mezcla. ----
+  // ---- Videos del carrusel (GET/POST/PUT/DELETE /api/admin/videos, PUT /api/admin/videos-order) ----
   const vList = $('#videos-lista');
   const vMsg = $('#videos-msg');
   const vStatus = $('#videos-status');
@@ -589,9 +589,12 @@
     vLoading.hidden = true;
   }
 
-  function videoItem(video) {
+  function videoItem(video, index) {
     const li = el('li', 'card video');
     li.dataset.id = video.id;
+
+    const num = el('span', 'num', String(index + 1));
+    num.title = `Lugar ${index + 1}`;
 
     const thumb = el('div', 'thumb');
     const img = el('img');
@@ -608,25 +611,58 @@
     text.append(el('b', undefined, video.title), link);
 
     const actions = el('div', 'card-actions');
-    const mk = (label, onClick, cls) => {
+    const mk = (label, aria, onClick, cls = 'btn ghost') => {
       const b = el('button', cls, label);
       b.type = 'button';
-      b.setAttribute('aria-label', `${label}: ${video.title}`);
+      b.setAttribute('aria-label', `${aria}: ${video.title}`);
       b.addEventListener('click', onClick);
       return b;
     };
+    const up = mk('↑', 'Subir', () => moveVideo(index, index - 1, video.id), 'btn ghost icon');
+    const down = mk('↓', 'Bajar', () => moveVideo(index, index + 1, video.id), 'btn ghost icon');
+    up.disabled = index === 0;
+    down.disabled = index === videos.length - 1;
     actions.append(
-      mk('Editar', () => openVideoEditor(video), 'btn ghost'),
-      mk('Eliminar', () => askDeleteVideo(video), 'btn ghost danger-text'),
+      up,
+      down,
+      mk('Editar', 'Editar', () => openVideoEditor(video)),
+      mk('Eliminar', 'Eliminar', () => askDeleteVideo(video), 'btn ghost danger-text'),
     );
 
-    li.append(thumb, text, actions);
+    li.append(num, thumb, text, actions);
     return li;
   }
 
-  function renderVideos() {
+  function renderVideos(focusId, focusWhat) {
     vList.replaceChildren(...videos.map(videoItem));
     if (!videos.length) vList.append(el('li', 'muted', 'No hay videos: la sección no se muestra en la web. Sumá uno con “Nuevo video”.'));
+    if (focusId) {
+      // Tras mover un video el foco sigue en la misma flecha (si todavía se puede mover)
+      const li = vList.querySelector(`[data-id="${focusId}"]`);
+      const btn = li && li.querySelectorAll('button')[focusWhat === 'down' ? 1 : 0];
+      if (btn && !btn.disabled) btn.focus(); else if (li) li.querySelector('.card-actions button:not(:disabled)')?.focus();
+    }
+  }
+
+  // Las guardadas van en fila: cada una manda el orden actual (el último gana), así varios clics rápidos no se pisan
+  let videoSaveChain = Promise.resolve();
+  function moveVideo(from, to, id) {
+    if (from < 0 || to < 0 || to >= videos.length || from === to) return;
+    const [moved] = videos.splice(from, 1);
+    videos.splice(to, 0, moved);
+    renderVideos(id, to < from ? 'up' : 'down');
+    say(`“${moved.title}” quedó en el lugar ${to + 1} de ${videos.length}.`, vStatus);
+    videoSaveChain = videoSaveChain.then(async () => {
+      try {
+        await api('/api/admin/videos-order', { method: 'PUT', json: { ids: videos.map((v) => v.id) } });
+        vMsg.textContent = '';
+        vAviso.hidden = true; // ya hay una lista guardada: la web usa esta
+      } catch (err) {
+        if (expired(err)) return;
+        vMsg.textContent = messageOf(err);
+        await reloadVideos();
+      }
+    });
   }
 
   function openVideoEditor(video) {

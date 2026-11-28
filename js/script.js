@@ -302,8 +302,8 @@ function initPortfolioScrollCards() {
 }
 
 /**
- * Carrusel de Shorts de YouTube (sección #videos): mezcla las tarjetas en cada visita, carga el
- * reproductor recién al tocar una (así la página no arranca con todos los reproductores) y deja uno solo activo.
+ * Carrusel de Shorts de YouTube (sección #videos): carga el reproductor recién al tocar una tarjeta (así la
+ * página no arranca con todos los reproductores) y deja uno solo activo. El orden es el del HTML o el del panel.
  * Devuelve { replace(cards) } para cuando renderShortsFromPanel trae la lista del panel.
  * @returns {{replace: function}|null}
  */
@@ -312,18 +312,6 @@ function initShortsCarousel() {
   const prev = document.querySelector('.shorts-arrow-prev');
   const next = document.querySelector('.shorts-arrow-next');
   if (!track || !prev || !next) return null;
-
-  const showShuffled = (cards) => {
-    // Mezcla Fisher-Yates: cada orden posible tiene la misma probabilidad.
-    for (let i = cards.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [cards[i], cards[j]] = [cards[j], cards[i]];
-    }
-    track.replaceChildren(...cards);
-    // Al reordenar, el scroll snap sigue a la tarjeta que estaba primera y el carrusel arrancaría corrido.
-    track.scrollLeft = 0;
-  };
-  showShuffled(Array.from(track.children));
 
   const stop = () => {
     track.querySelectorAll('iframe').forEach((frame) => {
@@ -374,7 +362,8 @@ function initShortsCarousel() {
   return {
     replace(cards) {
       if (track.querySelector('iframe')) return; // ya está viendo un video: no se le corta
-      showShuffled(cards);
+      track.replaceChildren(...cards);
+      track.scrollLeft = 0; // la lista nueva se muestra desde el primero
       track.closest('.shorts').hidden = cards.length === 0;
       updateArrows();
     },

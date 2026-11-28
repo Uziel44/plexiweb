@@ -47,7 +47,7 @@ Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Tarjetas**. A
 
 ## Videos del carrusel
 
-Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Videos**. Se pega el link de YouTube (Shorts, `youtu.be` o el normal); el título es opcional (si queda vacío se usa el de YouTube). El servidor comprueba que el video exista y permita insertarse. La web los mezcla en cada visita, así que no se ordenan. Máximo 30.
+Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Videos**. Se pega el link de YouTube (Shorts, `youtu.be` o el normal); el título es opcional (si queda vacío se usa el de YouTube). El servidor comprueba que el video exista y permita insertarse. La web los muestra en el orden de la lista, que se cambia con las flechas ↑ ↓; los nuevos entran al final. Máximo 30.
 
 - Mientras nadie guarde un cambio (`GET /api/videos` responde `custom:false`), o si el backend no responde, la web muestra los videos de `index.html`. Esa lista es también la semilla del panel (`server/lib/seed-videos.json`).
 - Si el panel guarda una lista vacía, la sección se oculta.
