@@ -139,6 +139,13 @@ textarea, input[type=text] { font: inherit; }
 .card-actions .btn.icon { width: 36px; padding: 6px 0; }
 .card-actions .btn:disabled { opacity: .35; }
 
+/* Videos: miniatura vertical, sin número ni agarre (no se ordenan) */
+.card.video { grid-template-columns: 54px 1fr auto; cursor: default; }
+.card.video .thumb { width: 54px; height: 96px; }
+.card.video .thumb img { object-position: center; }
+.card.video .card-text a { align-self: flex-start; }
+@media (max-width: 640px) { .card.video { grid-template-columns: 54px 1fr; } }
+
 /* ---------- Diálogos ---------- */
 .dlg { width: min(620px, calc(100vw - 20px)); max-height: calc(100vh - 20px); border: 1px solid var(--line); border-radius: 14px; padding: 0; background: var(--white); color: var(--ink); }
 .dlg::backdrop { background: rgb(15 25 45 / .55); }

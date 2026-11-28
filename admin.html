@@ -41,6 +41,7 @@
   <nav id="tabs" class="tabs" aria-label="Secciones del panel" hidden>
     <button class="tab" id="tab-metricas" type="button" aria-pressed="true">Métricas</button>
     <button class="tab" id="tab-tarjetas" type="button" aria-pressed="false">Tarjetas</button>
+    <button class="tab" id="tab-videos" type="button" aria-pressed="false">Videos</button>
   </nav>
 
   <!-- MÉTRICAS -->
@@ -66,6 +67,20 @@
     <p class="msg" id="tarjetas-msg" role="alert"></p>
     <p class="sr" id="tarjetas-status" role="status" aria-live="polite"></p>
     <ol class="card-list" id="tarjetas-lista"></ol>
+  </section>
+
+  <!-- VIDEOS -->
+  <section id="panel-videos" hidden>
+    <div class="bar">
+      <h2>Videos del carrusel</h2>
+      <button class="btn" id="video-nuevo" type="button">+ Nuevo video</button>
+    </div>
+    <p class="muted small">Son los videos de “Ideas para vender más”, debajo de los precios. La web los mezcla en cada visita, por eso acá no se ordenan. Si los eliminás todos, la sección se oculta. Los cambios se ven en la web al recargarla.</p>
+    <p class="msg info" id="videos-aviso" hidden>Todavía no cambiaste nada: acá ves los videos que trae la web. Cuando guardes tu primer cambio, la web pasa a mostrar esta lista.</p>
+    <p class="muted" id="videos-loading" hidden>Cargando…</p>
+    <p class="msg" id="videos-msg" role="alert"></p>
+    <p class="sr" id="videos-status" role="status" aria-live="polite"></p>
+    <ul class="card-list" id="videos-lista"></ul>
   </section>
 
 </main>
@@ -100,6 +115,25 @@
     <div class="dlg-actions">
       <button class="btn ghost" id="editor-cancelar" type="button">Cancelar</button>
       <button class="btn" id="editor-guardar" type="submit">Guardar</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- EDITOR DE VIDEO -->
+<dialog id="video-editor" class="dlg" aria-labelledby="video-editor-titulo">
+  <form id="video-form" method="dialog" novalidate>
+    <h2 id="video-editor-titulo">Video</h2>
+
+    <label for="v-link">Link de YouTube <span class="muted small">(Shorts, youtu.be o el link normal)</span></label>
+    <input id="v-link" type="text" inputmode="url" maxlength="300" placeholder="https://youtube.com/shorts/…" autocapitalize="none" spellcheck="false" required>
+
+    <label for="v-titulo">Título <span class="muted small">(opcional; lo leen los buscadores y lectores de pantalla)</span></label>
+    <input id="v-titulo" type="text" maxlength="100" placeholder="Si lo dejás vacío se usa el de YouTube">
+
+    <p class="msg" id="video-msg" role="alert"></p>
+    <div class="dlg-actions">
+      <button class="btn ghost" id="video-cancelar" type="button">Cancelar</button>
+      <button class="btn" id="video-guardar" type="submit">Guardar</button>
     </div>
   </form>
 </dialog>

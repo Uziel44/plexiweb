@@ -279,8 +279,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <!-- Carrusel de Shorts de YouTube. initShortsCarousel (js/script.js) mezcla el orden en cada visita y
          carga el reproductor recién al tocar una tarjeta; sin JavaScript son links normales a YouTube.
-         Para sumar un video alcanza con copiar un .short-card y cambiar el id (data-video, href y miniatura).
-         Miniatura: oardefault.jpg (vertical); si ese video no la tiene, maxresdefault.jpg. -->
+         Los videos se agregan y quitan desde el panel (/admin.html, solapa "Videos"). Esta lista es la de
+         respaldo y la semilla del panel (server/lib/seed-videos.json, tiene que coincidir): una vez que el
+         panel guarda un cambio, editarla ya no cambia lo que se ve. -->
     <section class="shorts" id="videos">
       <h2 class="section-title" data-reveal>Ideas para vender más</h2>
 

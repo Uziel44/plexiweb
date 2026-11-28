@@ -1,9 +1,9 @@
 'use strict';
 
 // Backend chico de la landing de Plexiweb. Caddy sirve la web estatica (index.html, css, js, admin.html) y
-// solo le manda /api/* y /uploads/* a este servidor: login del panel, metricas anonimas y las tarjetas del
-// portfolio que se editan desde el panel. Si este contenedor se cae, la landing sigue en pie con su HTML
-// (solo dejan de contarse las visitas y de verse los cambios hechos desde el panel).
+// solo le manda /api/* y /uploads/* a este servidor: login del panel, metricas anonimas, y las tarjetas del
+// portfolio y los videos del carrusel que se editan desde el panel. Si este contenedor se cae, la landing sigue
+// en pie con su HTML (solo dejan de contarse las visitas y de verse los cambios hechos desde el panel).
 
 const crypto = require('node:crypto');
 const path = require('node:path');
@@ -13,6 +13,7 @@ const { createAuth } = require('./lib/auth');
 const { AdminError, createCardStore } = require('./lib/cards');
 const { createMetricsStore, normalizeEvent, summarize } = require('./lib/metrics');
 const { createRateLimiter } = require('./lib/ratelimit');
+const { createVideoStore } = require('./lib/videos');
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const JSON_CONTENT_TYPE = /^application\/(?:[\w.+-]+\+)?json\b/i;
@@ -42,10 +43,13 @@ function createApp({
   dataDir = path.join(__dirname, 'data'),
   logger = consoleLogger,
   now = Date.now,
+  fetchImpl = fetch, // consultas a YouTube; las pruebas pasan uno de mentira
 } = {}) {
   const auth = createAuth({ env, logger });
   const metrics = createMetricsStore(dataDir, { now });
   const cards = createCardStore({ dataDir });
+  const videos = createVideoStore({ dataDir, fetchImpl });
+  const videosLimiter = createRateLimiter({ limit: 120, windowMs: 60_000, now }); // la landing lo pide una vez por visita
   const loginLimiter = createRateLimiter({ limit: 10, windowMs: 15 * 60_000, now });
   const metricsLimiter = createRateLimiter({ limit: 120, windowMs: 60_000, now }); // de sobra para una persona; corta rafagas automaticas
   const cardsLimiter = createRateLimiter({ limit: 120, windowMs: 60_000, now }); // la landing lo pide una vez por visita
@@ -87,6 +91,8 @@ function createApp({
 
   // Tarjetas del portfolio: la landing las pide al cargar. Si nadie las editó, responde custom:false y la web deja su HTML.
   app.get('/api/cards', limit(cardsLimiter, 'cards'), (req, res) => res.json(cards.publicView()));
+  // Videos del carrusel: igual que las tarjetas.
+  app.get('/api/videos', limit(videosLimiter, 'videos'), (req, res) => res.json(videos.publicView()));
 
   // La landing manda eventos anonimos; el panel los resume.
   app.post('/api/metrics', limit(metricsLimiter, 'metrics'), requireJson, jsonBody, (req, res) => {
@@ -136,6 +142,14 @@ function createApp({
   admin.put('/cards/:id', requireJson, jsonBody, async (req, res) => res.json(await cards.update(req.params.id, req.body)));
   admin.delete('/cards/:id', async (req, res) => {
     await cards.remove(req.params.id);
+    res.json({ ok: true });
+  });
+  // Videos del carrusel: alta, edición y baja (no hay orden: la web los mezcla).
+  admin.get('/videos', (req, res) => res.json(videos.view()));
+  admin.post('/videos', requireJson, jsonBody, async (req, res) => res.status(201).json(await videos.create(req.body)));
+  admin.put('/videos/:id', requireJson, jsonBody, async (req, res) => res.json(await videos.update(req.params.id, req.body)));
+  admin.delete('/videos/:id', async (req, res) => {
+    await videos.remove(req.params.id);
     res.json({ ok: true });
   });
   admin.post(

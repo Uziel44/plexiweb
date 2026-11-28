@@ -7,9 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initRevealAnimations();
   initParallax(lenis);
   initShowcaseVideo();
-  initShortsCarousel();
-  // Sin await: la web ya está pintada con el HTML; si el panel guardó tarjetas propias, se reemplazan al llegar.
+  const shortsCarousel = initShortsCarousel();
+  // Sin await: la web ya está pintada con el HTML; si el panel guardó tarjetas o videos propios, se reemplazan al llegar.
   renderPortfolioFromPanel(portfolioColumns);
+  renderShortsFromPanel(shortsCarousel);
 });
 
 /**
@@ -302,23 +303,27 @@ function initPortfolioScrollCards() {
 
 /**
  * Carrusel de Shorts de YouTube (sección #videos): mezcla las tarjetas en cada visita, carga el
- * reproductor recién al tocar una (así la página no arranca con 7 reproductores) y deja uno solo activo.
+ * reproductor recién al tocar una (así la página no arranca con todos los reproductores) y deja uno solo activo.
+ * Devuelve { replace(cards) } para cuando renderShortsFromPanel trae la lista del panel.
+ * @returns {{replace: function}|null}
  */
 function initShortsCarousel() {
   const track = document.querySelector('.shorts-track');
   const prev = document.querySelector('.shorts-arrow-prev');
   const next = document.querySelector('.shorts-arrow-next');
-  if (!track || !prev || !next) return;
+  if (!track || !prev || !next) return null;
 
-  // Mezcla Fisher-Yates: cada orden posible tiene la misma probabilidad.
-  const cards = Array.from(track.children);
-  for (let i = cards.length - 1; i > 0; i -= 1) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [cards[i], cards[j]] = [cards[j], cards[i]];
-  }
-  track.append(...cards);
-  // Al reordenar, el scroll snap sigue a la tarjeta que estaba primera y el carrusel arrancaría corrido.
-  track.scrollLeft = 0;
+  const showShuffled = (cards) => {
+    // Mezcla Fisher-Yates: cada orden posible tiene la misma probabilidad.
+    for (let i = cards.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [cards[i], cards[j]] = [cards[j], cards[i]];
+    }
+    track.replaceChildren(...cards);
+    // Al reordenar, el scroll snap sigue a la tarjeta que estaba primera y el carrusel arrancaría corrido.
+    track.scrollLeft = 0;
+  };
+  showShuffled(Array.from(track.children));
 
   const stop = () => {
     track.querySelectorAll('iframe').forEach((frame) => {
@@ -365,6 +370,73 @@ function initShortsCarousel() {
   prev.hidden = false; // vienen ocultas en el HTML: sin JavaScript no harían nada
   next.hidden = false;
   updateArrows();
+
+  return {
+    replace(cards) {
+      if (track.querySelector('iframe')) return; // ya está viendo un video: no se le corta
+      showShuffled(cards);
+      track.closest('.shorts').hidden = cards.length === 0;
+      updateArrows();
+    },
+  };
+}
+
+/**
+ * Videos del carrusel editables desde el panel (/admin.html, solapa "Videos"). Igual que las tarjetas del
+ * portfolio: si el panel guardó una lista (GET /api/videos -> custom:true) reemplaza a la del HTML; si no hay
+ * lista, el backend no responde o la web se abre sin servidor, quedan los videos del HTML.
+ * Todo se arma con textContent/atributos (nada de innerHTML) y solo se aceptan ids y miniaturas válidos.
+ * @param {{replace: function}|null} carousel resultado de initShortsCarousel()
+ */
+async function renderShortsFromPanel(carousel) {
+  if (!carousel || location.protocol === 'file:') return;
+
+  let data;
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch('/api/videos', { signal: controller.signal, headers: { Accept: 'application/json' } });
+    clearTimeout(timer);
+    if (!res.ok) return;
+    data = await res.json();
+  } catch {
+    return;
+  }
+  if (!data || data.custom !== true || !Array.isArray(data.videos)) return;
+
+  const thumbs = ['oardefault', 'maxresdefault', 'hqdefault'];
+  const valid = data.videos.filter((v) => v && /^[\w-]{11}$/.test(v.youtubeId) && thumbs.includes(v.thumb) && typeof v.title === 'string');
+  carousel.replace(valid.map(buildShortCard));
+}
+
+/** La misma tarjeta que trae el HTML (.short-card), armada con los datos del panel. */
+function buildShortCard({ youtubeId, title, thumb }) {
+  const card = document.createElement('div');
+  card.className = 'short-card';
+  card.dataset.video = youtubeId;
+
+  const link = document.createElement('a');
+  link.className = 'short-link';
+  link.href = `https://www.youtube.com/shorts/${youtubeId}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.setAttribute('aria-label', `Reproducir: ${title}`);
+
+  const img = document.createElement('img');
+  img.src = `https://i.ytimg.com/vi/${youtubeId}/${thumb}.jpg`;
+  img.alt = '';
+  img.loading = 'lazy';
+
+  const play = document.createElement('span');
+  play.className = 'short-play';
+  play.setAttribute('aria-hidden', 'true');
+  const icon = document.createElement('i');
+  icon.className = 'bi bi-play-fill';
+  play.appendChild(icon);
+
+  link.append(img, play);
+  card.appendChild(link);
+  return card;
 }
 
 function initMobileNav() {

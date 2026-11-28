@@ -45,6 +45,14 @@ Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Tarjetas**. A
 - Mientras nadie guarde un cambio en el panel (`GET /api/cards` responde `custom:false`), o si el backend no responde, la web muestra el HTML de `index.html` (`#portfolio-track`/`.portfolio-col`). Ese HTML es también la **semilla** del panel (`server/lib/seed-cards.json`, generada desde él): una vez que el panel guarda algo, editar el HTML ya no cambia lo que se ve.
 - Las imágenes subidas viven en el volumen `plexiweb_data` del droplet (`uploads/`, servidas por `/uploads/*`); las de `assets/home/` son del repo.
 
+## Videos del carrusel
+
+Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Videos**. Se pega el link de YouTube (Shorts, `youtu.be` o el normal); el título es opcional (si queda vacío se usa el de YouTube). El servidor comprueba que el video exista y permita insertarse. La web los mezcla en cada visita, así que no se ordenan. Máximo 30.
+
+- Mientras nadie guarde un cambio (`GET /api/videos` responde `custom:false`), o si el backend no responde, la web muestra los videos de `index.html`. Esa lista es también la semilla del panel (`server/lib/seed-videos.json`).
+- Si el panel guarda una lista vacía, la sección se oculta.
+- La lista se guarda en `videos.json`, en el volumen `plexiweb_data` del droplet.
+
 ## Notas
 
 - `assets/home/verax.png` es en realidad un archivo JPEG con esa extensión — funciona, pero si se vuelve a tocar conviene renombrarlo a `.jpg`.

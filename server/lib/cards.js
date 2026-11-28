@@ -200,4 +200,4 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
   };
 }
 
-module.exports = { AdminError, createCardStore, imageExtension };
+module.exports = { AdminError, cleanText, createCardStore, imageExtension };

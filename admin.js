@@ -31,7 +31,9 @@
   const tabs = $('#tabs');
   const panelMetricas = $('#panel-metricas');
   const panelTarjetas = $('#panel-tarjetas');
+  const panelVideos = $('#panel-videos');
   const editor = $('#editor');
+  const videoEditor = $('#video-editor');
   const confirmDlg = $('#confirm');
 
   class ApiError extends Error {
@@ -65,7 +67,7 @@
     try { data = await res.json(); } catch (_) { /* respuesta sin cuerpo */ }
     if (!res.ok) {
       // Los mensajes del servidor para estos códigos están escritos para quien usa el panel
-      const detail = [400, 401, 409, 429, 503].includes(res.status) && data && typeof data.error === 'string' ? data.error : '';
+      const detail = [400, 401, 404, 409, 429, 503].includes(res.status) && data && typeof data.error === 'string' ? data.error : '';
       throw new ApiError(res.status, detail || errorText(res.status));
     }
     return data;
@@ -77,9 +79,11 @@
   function showLogin(message = '') {
     saveToken('');
     cards = [];
-    [editor, confirmDlg].forEach((d) => { if (d.open) d.close(); });
+    videos = [];
+    [editor, videoEditor, confirmDlg].forEach((d) => { if (d.open) d.close(); });
     panelMetricas.hidden = true;
     panelTarjetas.hidden = true;
+    panelVideos.hidden = true;
     tabs.hidden = true;
     logoutBtn.hidden = true;
     loginBox.hidden = false;
@@ -124,16 +128,19 @@
   logoutBtn.addEventListener('click', () => showLogin());
 
   // ---- Pestañas ----
+  const SECTIONS = {
+    metricas: { panel: panelMetricas, load: () => loadMetricas() },
+    tarjetas: { panel: panelTarjetas, load: () => loadCards() },
+    videos: { panel: panelVideos, load: () => loadVideos() },
+  };
   function selectTab(name) {
-    const m = name === 'metricas';
-    panelMetricas.hidden = !m;
-    panelTarjetas.hidden = m;
-    $('#tab-metricas').setAttribute('aria-pressed', String(m));
-    $('#tab-tarjetas').setAttribute('aria-pressed', String(!m));
-    if (m) loadMetricas(); else loadCards();
+    Object.entries(SECTIONS).forEach(([key, { panel }]) => {
+      panel.hidden = key !== name;
+      $(`#tab-${key}`).setAttribute('aria-pressed', String(key === name));
+    });
+    SECTIONS[name].load();
   }
-  $('#tab-metricas').addEventListener('click', () => selectTab('metricas'));
-  $('#tab-tarjetas').addEventListener('click', () => selectTab('tarjetas'));
+  Object.keys(SECTIONS).forEach((key) => $(`#tab-${key}`).addEventListener('click', () => selectTab(key)));
   $('#metricas-refresh').addEventListener('click', () => loadMetricas());
 
   // ---- Métricas (GET /api/admin/metrics; los eventos los manda metricas.js) ----
@@ -243,7 +250,8 @@
   let tBusy = false;
   let dragId = null;
 
-  const say = (text) => { tStatus.textContent = ''; setTimeout(() => { tStatus.textContent = text; }, 30); };
+  // Anuncio para lectores de pantalla
+  const say = (text, node = tStatus) => { node.textContent = ''; setTimeout(() => { node.textContent = text; }, 30); };
   // Las imágenes del repo y las subidas viven en la raíz del sitio: "assets/home/x.jpg", "uploads/xxxx.webp"
   const imgSrc = (image) => `/${String(image).replace(/^\/+/, '')}`;
 
@@ -513,33 +521,179 @@
     }
   });
 
-  // -- Eliminar --
-  let deleting = null;
-  function askDelete(card) {
-    deleting = card;
-    $('#confirm-msg').textContent = `¿Eliminar la tarjeta “${card.title}”? Se saca de la web y no se puede deshacer.`;
+  // -- Confirmar un borrado (tarjetas y videos) --
+  let confirmed = null; // qué hacer si se confirma
+  function askConfirm(message, action) {
+    confirmed = action;
+    $('#confirm-msg').textContent = message;
     confirmDlg.showModal();
     $('#confirm-no').focus();
   }
-  $('#confirm-no').addEventListener('click', () => { deleting = null; confirmDlg.close(); });
+  $('#confirm-no').addEventListener('click', () => { confirmed = null; confirmDlg.close(); });
   $('#confirm-si').addEventListener('click', async () => {
-    const card = deleting;
-    if (!card) return;
+    const action = confirmed;
+    if (!action) return;
+    confirmed = null;
     const btn = $('#confirm-si');
     btn.disabled = true;
+    try { await action(); } finally { btn.disabled = false; }
+  });
+
+  // -- Eliminar una tarjeta --
+  function askDelete(card) {
+    askConfirm(`¿Eliminar la tarjeta “${card.title}”? Se saca de la web y no se puede deshacer.`, async () => {
+      try {
+        await api(`/api/admin/cards/${encodeURIComponent(card.id)}`, { method: 'DELETE' });
+        confirmDlg.close();
+        await reloadCards();
+        say(`Eliminamos “${card.title}”.`);
+      } catch (err) {
+        confirmDlg.close();
+        if (!expired(err)) { tMsg.textContent = messageOf(err); await reloadCards(); }
+      }
+    });
+  }
+
+  // ---- Videos del carrusel (GET/POST/PUT/DELETE /api/admin/videos). No hay orden: la web los mezcla. ----
+  const vList = $('#videos-lista');
+  const vMsg = $('#videos-msg');
+  const vStatus = $('#videos-status');
+  const vLoading = $('#videos-loading');
+  const vAviso = $('#videos-aviso');
+  const vEditorMsg = $('#video-msg');
+  const vSend = $('#video-guardar');
+  let videos = [];
+  let vBusy = false;
+  let editingVideo = null; // video que se edita (null = nuevo)
+  let savingVideo = false;
+
+  const videoUrl = (video) => `https://www.youtube.com/shorts/${video.youtubeId}`;
+
+  async function reloadVideos() {
     try {
-      await api(`/api/admin/cards/${encodeURIComponent(card.id)}`, { method: 'DELETE' });
-      confirmDlg.close();
-      await reloadCards();
-      say(`Eliminamos “${card.title}”.`);
+      const data = await api('/api/admin/videos');
+      videos = data.videos;
+      vAviso.hidden = data.custom;
+      renderVideos();
     } catch (err) {
-      confirmDlg.close();
-      if (!expired(err)) { tMsg.textContent = messageOf(err); await reloadCards(); }
+      if (!expired(err)) vMsg.textContent = messageOf(err);
+    }
+  }
+  async function loadVideos() {
+    if (vBusy) return;
+    vBusy = true;
+    vLoading.hidden = false;
+    vMsg.textContent = '';
+    await reloadVideos();
+    vBusy = false;
+    vLoading.hidden = true;
+  }
+
+  function videoItem(video) {
+    const li = el('li', 'card video');
+    li.dataset.id = video.id;
+
+    const thumb = el('div', 'thumb');
+    const img = el('img');
+    img.src = `https://i.ytimg.com/vi/${encodeURIComponent(video.youtubeId)}/${encodeURIComponent(video.thumb)}.jpg`;
+    img.alt = '';
+    img.loading = 'lazy';
+    thumb.append(img);
+
+    const text = el('div', 'card-text');
+    const link = el('a', 'link small', 'Ver en YouTube');
+    link.href = videoUrl(video);
+    link.target = '_blank';
+    link.rel = 'noopener';
+    text.append(el('b', undefined, video.title), link);
+
+    const actions = el('div', 'card-actions');
+    const mk = (label, onClick, cls) => {
+      const b = el('button', cls, label);
+      b.type = 'button';
+      b.setAttribute('aria-label', `${label}: ${video.title}`);
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    actions.append(
+      mk('Editar', () => openVideoEditor(video), 'btn ghost'),
+      mk('Eliminar', () => askDeleteVideo(video), 'btn ghost danger-text'),
+    );
+
+    li.append(thumb, text, actions);
+    return li;
+  }
+
+  function renderVideos() {
+    vList.replaceChildren(...videos.map(videoItem));
+    if (!videos.length) vList.append(el('li', 'muted', 'No hay videos: la sección no se muestra en la web. Sumá uno con “Nuevo video”.'));
+  }
+
+  function openVideoEditor(video) {
+    editingVideo = video || null;
+    $('#video-editor-titulo').textContent = video ? 'Editar video' : 'Nuevo video';
+    $('#v-link').value = video ? videoUrl(video) : '';
+    $('#v-titulo').value = video ? video.title : '';
+    vEditorMsg.textContent = '';
+    vSend.disabled = false;
+    vSend.textContent = 'Guardar';
+    videoEditor.showModal();
+    $('#v-link').focus();
+  }
+  $('#video-nuevo').addEventListener('click', () => openVideoEditor(null));
+  $('#video-cancelar').addEventListener('click', () => { if (!savingVideo) videoEditor.close(); });
+  videoEditor.addEventListener('cancel', (e) => { if (savingVideo) e.preventDefault(); }); // Escape durante el guardado no cierra
+  // Si cambia el link, el título del video anterior ya no sirve: se vacía para usar el del nuevo.
+  $('#v-link').addEventListener('input', () => {
+    if (editingVideo && $('#v-titulo').value === editingVideo.title) $('#v-titulo').value = '';
+  });
+
+  $('#video-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (savingVideo) return;
+    const link = $('#v-link').value.trim();
+    if (!link) { vEditorMsg.textContent = 'Pegá el link del video.'; $('#v-link').focus(); return; }
+
+    savingVideo = true;
+    const current = editingVideo;
+    vSend.disabled = true;
+    vSend.textContent = 'Comprobando en YouTube…';
+    vEditorMsg.textContent = '';
+    try {
+      const payload = { link, title: $('#v-titulo').value };
+      const saved = current
+        ? await api(`/api/admin/videos/${encodeURIComponent(current.id)}`, { method: 'PUT', json: payload })
+        : await api('/api/admin/videos', { method: 'POST', json: payload });
+      videoEditor.close();
+      await reloadVideos();
+      vMsg.textContent = '';
+      say(current ? `Guardamos los cambios de “${saved.title}”.` : `Sumamos el video “${saved.title}”.`, vStatus);
+      if (!current) vList.querySelector(`[data-id="${saved.id}"]`)?.scrollIntoView({ block: 'center' });
+    } catch (err) {
+      if (!expired(err)) {
+        vEditorMsg.textContent = messageOf(err);
+        if (err instanceof ApiError && err.status === 404) await reloadVideos();
+      }
     } finally {
-      deleting = null;
-      btn.disabled = false;
+      savingVideo = false;
+      vSend.disabled = false;
+      vSend.textContent = 'Guardar';
     }
   });
+
+  function askDeleteVideo(video) {
+    askConfirm(`¿Eliminar el video “${video.title}”? Se saca de la web (en YouTube sigue igual).`, async () => {
+      try {
+        await api(`/api/admin/videos/${encodeURIComponent(video.id)}`, { method: 'DELETE' });
+        confirmDlg.close();
+        await reloadVideos();
+        say(`Eliminamos “${video.title}”.`, vStatus);
+      } catch (err) {
+        confirmDlg.close();
+        if (!expired(err)) { vMsg.textContent = messageOf(err); await reloadVideos(); }
+      }
+    });
+  }
 
   // ---- Arranque: si ya hay sesión en esta pestaña, se entra directo ----
   if (token) showPanel(); else showLogin();

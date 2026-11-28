@@ -1,0 +1,11 @@
+{
+  "videos": [
+    { "id": "v_seed000001", "youtubeId": "T3S-uIDGdZY", "title": "¿Vender sólo online o abrir locales físicos?", "thumb": "oardefault" },
+    { "id": "v_seed000002", "youtubeId": "WNniEETJBuc", "title": "¿Ya tenés tu tienda propia?", "thumb": "oardefault" },
+    { "id": "v_seed000003", "youtubeId": "X0nH69FoMok", "title": "El software es inevitable", "thumb": "oardefault" },
+    { "id": "v_seed000004", "youtubeId": "OHdkKCF9Qvs", "title": "¡Ojo! Vender por internet no es solo tener una página web", "thumb": "oardefault" },
+    { "id": "v_seed000005", "youtubeId": "51e02ymRCSI", "title": "En tu negocio, ¿cuál es tu principal canal de ventas?", "thumb": "oardefault" },
+    { "id": "v_seed000006", "youtubeId": "bcJn_UyAqlQ", "title": "Por no hacer esto te va mal en los negocios", "thumb": "maxresdefault" },
+    { "id": "v_seed000007", "youtubeId": "L-CqlPEWJJM", "title": "¿Cómo enfrentás la inteligencia artificial?", "thumb": "maxresdefault" }
+  ]
+}
