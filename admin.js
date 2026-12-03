@@ -166,6 +166,7 @@
   const CTAS = {
     header: 'Botón “Agendar reunión” (arriba)',
     hero: 'Botón “Contactanos” (portada)',
+    'precio-landing': 'Precios: “Quiero mi landing page”',
     'precio-estatico': 'Precios: “Quiero mi sitio estático”',
     'precio-dinamico': 'Precios: “Quiero mi sitio dinámico”',
     'precio-reunion': 'Precios: “Coordinar una reunión”',

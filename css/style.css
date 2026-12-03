@@ -557,7 +557,12 @@ section[id] { scroll-margin-top: 80px; }
 
 .price-card-body { flex: 1; }
 
-.price-card .btn { margin-top: 18px; }
+.price-card .btn { margin-top: 18px; padding-left: 12px; padding-right: 12px; }
+
+/* Las 4 cards no entran en una fila: se arman de a 2, para que ninguna quede sola. */
+@media (max-width: 1250px) {
+  .pricing-grid { max-width: 704px; }
+}
 
 /* ---------- Videos (Shorts) ---------- */
 .shorts { padding: 0 60px 70px; }
@@ -821,7 +826,7 @@ section[id] { scroll-margin-top: 80px; }
   .plexipedidos-inner { flex-direction: column; }
   .plexipedidos-demo { max-width: 320px; }
 
-  /* Las 3 cards apiladas (antes eran un carrusel horizontal que ocultaba la oferta). */
+  /* Las cards apiladas (antes eran un carrusel horizontal que ocultaba la oferta). */
   .pricing-grid { flex-direction: column; align-items: center; }
   .price-card { flex: none; width: 100%; max-width: 420px; }
   .price-card-featured { order: -1; }
