@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const lenis = initSmoothScroll();
   initMobileNav();
+  initPriceDetails();
   const portfolioColumns = initPortfolioColumns();
   initPortfolioScrollCards();
   initCookieBanner();
@@ -50,17 +51,29 @@ function initSmoothScroll() {
 function initRevealAnimations() {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const singles = Array.from(document.querySelectorAll('[data-reveal]:not([data-reveal-group] [data-reveal])'));
-  const groups = Array.from(document.querySelectorAll('[data-reveal-group]'));
+  let singles = Array.from(document.querySelectorAll('[data-reveal]:not([data-reveal-group] [data-reveal])'));
+  let groups = Array.from(document.querySelectorAll('[data-reveal-group]'));
+
+  const showAsIs = (el) => {
+    el.classList.add('is-revealed');
+    el.querySelectorAll('[data-reveal]').forEach((child) => child.classList.add('is-revealed'));
+  };
 
   if (prefersReducedMotion) {
-    singles.forEach((el) => el.classList.add('is-revealed'));
-    groups.forEach((group) => {
-      group.classList.add('is-revealed');
-      group.querySelectorAll('[data-reveal]').forEach((child) => child.classList.add('is-revealed'));
-    });
+    [...singles, ...groups].forEach(showAsIs);
     return;
   }
+
+  // Lo que ya está a la vista cuando llega este script ya se mostró: ocultarlo para
+  // hacerlo entrar de nuevo se ve como un parpadeo (por ejemplo al recargar estando en los precios).
+  const onScreen = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  };
+  const visibleNow = new Set([...singles, ...groups].filter(onScreen));
+  visibleNow.forEach(showAsIs);
+  singles = singles.filter((el) => !visibleNow.has(el));
+  groups = groups.filter((el) => !visibleNow.has(el));
 
   singles.forEach((el) => {
     el.classList.add('reveal', `reveal-${el.dataset.reveal || 'up'}`);
@@ -266,10 +279,10 @@ async function renderPortfolioFromPanel(columns) {
 }
 
 /**
- * El video de fondo pesa más que todas las capturas juntas: arranca recién cuando llegaron las del
- * portfolio, para no frenarlas. Si alguna no llega (o quedó lejos de la pantalla y el navegador todavía no
- * la pidió, como pasa en celular), arranca igual a los 5 segundos. Con movimiento reducido el CSS lo
- * oculta, así que ni se descarga.
+ * Video de fondo: espera un momento a las capturas del portfolio que se ven en pantalla, para no pelearles
+ * la conexión, y arranca como mucho a los 2 segundos. Las que están más abajo no cuentan: el navegador no
+ * las pide hasta que hacen falta (en celular, esperarlas era esperar siempre el máximo). Con movimiento
+ * reducido el CSS lo oculta, así que ni se descarga.
  */
 function initShowcaseVideo() {
   const video = document.querySelector('.showcase-video');
@@ -278,8 +291,12 @@ function initShowcaseVideo() {
   const start = Date.now();
   const timer = window.setInterval(() => {
     // Se buscan en cada vuelta porque renderPortfolioFromPanel puede reemplazarlas.
-    const loaded = Array.from(document.querySelectorAll('.portfolio-card img')).every((img) => img.complete);
-    if (!loaded && Date.now() - start < 5000) return;
+    const pending = Array.from(document.querySelectorAll('.portfolio-card img')).some((img) => {
+      if (img.complete) return false;
+      const r = img.getBoundingClientRect();
+      return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
+    });
+    if (pending && Date.now() - start < 2000) return;
     window.clearInterval(timer);
     video.play().catch(() => {}); // si el navegador no deja (ahorro de batería), queda el poster
   }, 250);
@@ -426,6 +443,35 @@ function buildShortCard({ youtubeId, title, thumb }) {
   link.append(img, play);
   card.appendChild(link);
   return card;
+}
+
+/**
+ * Botones "Qué es y cuánto cuesta" de las tarjetas de precio: cada uno abre y cierra,
+ * debajo de todas las tarjetas, el bloque que nombra en aria-controls.
+ */
+function initPriceDetails() {
+  document.querySelectorAll('.price-toggle').forEach((button) => {
+    const detail = document.getElementById(button.getAttribute('aria-controls'));
+    if (!detail) return;
+
+    const setOpen = (open) => {
+      detail.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+      // En celular queda varias tarjetas más abajo: sin esto parece que no pasó nada.
+      if (open) detail.scrollIntoView({ block: 'nearest' });
+    };
+
+    button.addEventListener('click', () => {
+      const open = detail.hidden;
+      // Un detalle a la vez: si no, se apilan uno debajo del otro.
+      if (open) document.querySelectorAll('.price-toggle[aria-expanded="true"]').forEach((other) => other.click());
+      setOpen(open);
+    });
+    detail.querySelector('.price-detail-close')?.addEventListener('click', () => {
+      setOpen(false);
+      button.focus(); // vuelve a la tarjeta
+    });
+  });
 }
 
 function initMobileNav() {

@@ -108,33 +108,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="showcase">
 
     <!-- Video de fondo (reemplaza el azul plano). No lleva autoplay: initShowcaseVideo (js/script.js)
-         lo arranca cuando llegaron las capturas del portfolio; hasta entonces se ve el poster.
-         Muted + playsinline para que se pueda reproducir solo en mobile. -->
+         lo arranca enseguida (como mucho a los 2 segundos); hasta entonces se ve el poster.
+         Muted + playsinline para que se pueda reproducir solo en mobile.
+         Si se cambia el video, ver "Video de fondo" en README.md. -->
     <video class="showcase-video" muted loop playsinline preload="none" poster="assets/bg/blue-total-poster.jpg" aria-hidden="true" tabindex="-1">
-      <source src="assets/bg/blue-total.mp4" type="video/mp4">
+      <source src="assets/bg/blue-total-web.mp4" type="video/mp4">
     </video>
 
-    <section class="hero" data-reveal-group="up">
-      <h1 class="hero-title" data-reveal>Tu página <em class="accent-serif">lista para vender</em></h1>
-      <p class="hero-subtitle" data-reveal>Con una estrategia clara: atraer, generar confianza y cerrar la venta.</p>
+    <!-- La portada no lleva animación de entrada: ya está a la vista cuando llega el JS, y ocultarla
+         para hacerla entrar se veía como un parpadeo. -->
+    <section class="hero">
+      <h1 class="hero-title">Su página <em class="accent-serif">lista para vender</em></h1>
+      <p class="hero-subtitle">Con una estrategia clara: atraer, generar confianza y cerrar la venta.</p>
 
-      <ol class="hero-steps" data-reveal>
-        <li>1. Tu cliente ve tu producto y le atrae</li>
-        <li>2. Confía en tu marca</li>
-        <li><strong>3. Te escribe para comprar</strong></li>
+      <ol class="hero-steps">
+        <li>1. Su cliente ve su producto y le atrae</li>
+        <li>2. Confía en su marca</li>
+        <li><strong>3. Le escribe para comprar</strong></li>
       </ol>
 
-      <p class="hero-question" data-reveal>Diseño, desarrollo y SEO. Tu página online sin vueltas</p>
-      <p class="hero-subquestion" data-reveal> vendé las 24hs  A TODO EL PAIS.</p>
+      <p class="hero-question">Diseño, desarrollo y SEO. Su página online sin vueltas</p>
+      <p class="hero-subquestion"> venda las 24hs  A TODO EL PAIS.</p>
 
-      <div class="hero-actions" data-reveal>
-        <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20coordinar%20una%20reunion" data-cta="hero" class="btn btn-primary">Contactanos</a>
+      <div class="hero-actions">
+        <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20coordinar%20una%20reunion" data-cta="hero" class="btn btn-primary">Contáctenos</a>
         <a href="#pricing" class="btn btn-secondary"><i class="bi bi-play-circle-fill"></i>Ver precios</a>
       </div>
     </section>
 
     <section class="portfolio" id="portfolio">
-      <h2 class="section-title" data-reveal>Nuestro Portfolio</h2>
+      <h2 class="section-title">Nuestro Portfolio</h2>
 
       <!-- Columnas con parallax: cada una se desplaza a distinta velocidad
            mientras el usuario scrollea la página (como el showcase de
@@ -230,17 +233,17 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section class="proceso" id="proceso">
       <div class="proceso-inner">
-        <h2 class="section-title section-title-left" data-reveal>Tu web en 3 simples pasos.</h2>
+        <h2 class="section-title section-title-left" data-reveal>Su web en 3 simples pasos.</h2>
         <ol class="proceso-steps" data-reveal data-reveal-delay="0.1">
-          <li>1. Estudiamos tu negocio y generamos un primer boceto</li>
+          <li>1. Estudiamos su negocio y generamos un primer boceto</li>
           <li>2. Corregimos detalles y dejamos un producto final</li>
-          <li>3. Hacemos seguimiento de tu web</li>
+          <li>3. Hacemos seguimiento de su web</li>
         </ol>
         <a href="diseño" class="btn btn-primary proceso-link" data-reveal data-reveal-delay="0.15">Conocer con más detalle el diseño</a>
 
         <div class="proceso-extra" data-reveal data-reveal-delay="0.2">
           <div class="proceso-extra-title"><i class="bi bi-check-all"></i>Otros productos.</div>
-          <p>Potenciamos tus ventas con analítica de datos y desarrollo SEO. Hacemos inteligencia de negocio para que la web sea tu herramienta principal de ventas.</p>
+          <p>Potenciamos sus ventas con analítica de datos y desarrollo SEO. Hacemos inteligencia de negocio para que la web sea su herramienta principal de ventas.</p>
         </div>
       </div>
     </section>
@@ -252,8 +255,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="price-card" data-reveal>
           <div class="price-card-body">
             <p class="price-strike price-strike-hidden">&nbsp;</p>
-            <div class="price-amount">$150.000</div>
-            <p class="price-desc">Landing page estática. Una sola página con tu mensaje de venta, adaptada a celulares y con botón de WhatsApp.</p>
+            <div class="price-amount price-amount-text">Landing page</div>
+            <p class="price-desc">Una sola página estática con su mensaje de venta, adaptada a celulares y con botón de WhatsApp.</p>
+
+            <button type="button" class="price-toggle" aria-expanded="false" aria-controls="detalle-landing">Qué es y cuánto cuesta</button>
           </div>
           <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20landing%20page" data-cta="precio-landing" class="btn btn-primary btn-block">Quiero mi landing page</a>
         </div>
@@ -261,17 +266,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="price-card" data-reveal>
           <div class="price-card-body">
             <p class="price-strike price-strike-hidden">&nbsp;</p>
-            <div class="price-amount">$250.000</div>
-            <p class="price-desc">Sitio estático de hasta 5 subpáginas. Diseño mobile-friendly, tu contenido y marca, usuario para ver métricas de analítica web.</p>
+            <div class="price-amount price-amount-text">Sitio institucional</div>
+            <p class="price-desc">Sitio estático de hasta 5 subpáginas, con su contenido y marca, y usuario para ver métricas de analítica web.</p>
+
+            <button type="button" class="price-toggle" aria-expanded="false" aria-controls="detalle-institucional">Qué es y cuánto cuesta</button>
           </div>
-          <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20sitio%20est%C3%A1tico" data-cta="precio-estatico" class="btn btn-primary btn-block">Quiero mi sitio estático</a>
+          <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20sitio%20institucional" data-cta="precio-estatico" class="btn btn-primary btn-block">Quiero mi sitio institucional</a>
         </div>
 
         <div class="price-card price-card-featured" data-reveal>
           <div class="price-card-body">
-            <p class="price-strike">$500usd</p>
-            <div class="price-amount">$500.000</div>
+            <p class="price-strike price-strike-hidden">&nbsp;</p>
+            <div class="price-amount price-amount-text">Sitio web dinámico</div>
             <p class="price-desc">Sitio dinámico basado en datos. SEO incluido, analítica de datos incluida, diseño mobile-friendly.</p>
+
+            <button type="button" class="price-toggle" aria-expanded="false" aria-controls="detalle-dinamico">Qué es y cuánto cuesta</button>
           </div>
           <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20sitio%20din%C3%A1mico" data-cta="precio-dinamico" class="btn btn-primary btn-block">Quiero mi sitio dinámico</a>
         </div>
@@ -284,6 +293,147 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
           <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20coordinar%20una%20reunion" data-cta="precio-reunion" class="btn btn-primary btn-block">Coordinar una reunión</a>
         </div>
+      </div>
+
+      <!-- Detalle que abre el botón de una tarjeta (initPriceDetails en js/script.js). El precio no se ve hasta
+           tocarlo. Dominio y hosting aparte: así figura en terminos.html. -->
+      <div class="price-detail" id="detalle-landing" hidden>
+        <button type="button" class="price-detail-close" aria-label="Cerrar el detalle"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <h3 class="price-detail-title">Qué es una landing page</h3>
+        <ol class="price-points">
+          <li>Es una sola página con un objetivo: que le escriban.</li>
+          <li>Es estática: el contenido es fijo y todos ven lo mismo.</li>
+          <li>Muestra qué vende y por qué elegirlo.</li>
+          <li>Genera confianza con su marca, sus textos y sus fotos.</li>
+          <li>Tiene un botón para que le escriban por WhatsApp.</li>
+          <li>Se ve bien en celulares y computadoras.</li>
+          <li>Tiene SEO básico para que Google la entienda.</li>
+          <li>Está online las 24 horas, aunque usted no esté.</li>
+          <li>Lo acompañamos por WhatsApp o mail mientras la armamos.</li>
+          <li>Una vez pagada, el diseño y el contenido son suyos.</li>
+        </ol>
+        <div class="price-offer">
+          <p class="price-market">Hoy una web así vale como mínimo $350.000.</p>
+          <p class="price-lead">Con Plexiweb la tiene por</p>
+          <div class="price-final">$250.000</div>
+          <p class="price-note">Pago único. Dominio y hosting van aparte.</p>
+          <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20landing%20page" data-cta="precio-landing" class="btn btn-primary btn-block">Quiero mi landing page</a>
+        </div>
+      </div>
+
+      <div class="price-detail" id="detalle-institucional" hidden>
+        <button type="button" class="price-detail-close" aria-label="Cerrar el detalle"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <h3 class="price-detail-title">Qué es un sitio institucional</h3>
+        <ol class="price-points">
+          <li>Presenta su organización: quién es, qué hace y para qué.</li>
+          <li>Ordena la información en hasta 5 subpáginas.</li>
+          <li>Es estático: el contenido es fijo y todos ven lo mismo.</li>
+          <li>Genera confianza con su marca, sus textos y sus fotos.</li>
+          <li>Explica el problema, su solución y por qué elegirlo.</li>
+          <li>Lleva a la acción: escribir, llamar o agendar.</li>
+          <li>Se ve bien en celulares y computadoras.</li>
+          <li>Incluye un usuario para ver las métricas de su web.</li>
+          <li>Lo acompañamos por WhatsApp o mail mientras lo armamos.</li>
+          <li>Una vez pagado, el diseño y el contenido son suyos.</li>
+        </ol>
+        <div class="price-offer">
+          <p class="price-market">Hoy una web así vale como mínimo $700.000.</p>
+          <p class="price-lead">Con Plexiweb lo tiene por</p>
+          <div class="price-final">$400.000</div>
+          <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20sitio%20institucional" data-cta="precio-estatico" class="btn btn-primary btn-block">Quiero mi sitio institucional</a>
+        </div>
+      </div>
+
+      <div class="price-detail" id="detalle-dinamico" hidden>
+        <button type="button" class="price-detail-close" aria-label="Cerrar el detalle"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <h3 class="price-detail-title">Qué es un sitio web dinámico</h3>
+        <ol class="price-points">
+          <li>Es una web que actualiza usted, desde un panel.</li>
+          <li>Tiene usuario y contraseña.</li>
+          <li>El usuario dueño ingresa a su propio panel.</li>
+          <li>El usuario dueño puede agregar tarjetas personalizables.</li>
+          <li>Una base de datos guarda lo que usted carga.</li>
+          <li>La web cambia sin tocar el código.</li>
+          <li>Incluye SEO y analítica de datos.</li>
+          <li>Se ve bien en celulares y computadoras.</li>
+          <li>Lo acompañamos por WhatsApp o mail mientras lo armamos.</li>
+          <li>Una vez pagado, el diseño y el contenido son suyos.</li>
+        </ol>
+        <div class="price-offer">
+          <p class="price-market">Hoy una web así vale como mínimo US$900.</p>
+          <p class="price-lead">Con Plexiweb lo tiene por</p>
+          <div class="price-final">$600.000</div>
+          <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20sitio%20din%C3%A1mico" data-cta="precio-dinamico" class="btn btn-primary btn-block">Quiero mi sitio dinámico</a>
+        </div>
+      </div>
+
+      <!-- Comparativa de las tres webs. Los precios y los valores de mercado tienen que coincidir con los de
+           cada detalle de arriba. Los de mercado son de referencia (diciembre de 2026). -->
+      <button type="button" class="price-toggle price-compare-toggle" aria-expanded="false" aria-controls="comparativa">Comparar las tres webs</button>
+      <div class="price-detail price-compare" id="comparativa" hidden>
+        <button type="button" class="price-detail-close" aria-label="Cerrar la comparativa"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        <h3 class="price-detail-title">Comparativa de las tres webs</h3>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Característica</th>
+              <th scope="col">Landing page</th>
+              <th scope="col">Sitio institucional</th>
+              <th scope="col">Sitio dinámico / e-commerce</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Objetivo principal</th>
+              <td data-web="Landing page">Que el visitante dé un paso: escribir, comprar o anotarse.</td>
+              <td data-web="Sitio institucional">Presentar la empresa y sus áreas, y generar confianza.</td>
+              <td data-web="Sitio dinámico / e-commerce">Gestionar usuarios y contenido, o vender en línea.</td>
+            </tr>
+            <tr>
+              <th scope="row">Cantidad de páginas</th>
+              <td data-web="Landing page">Una sola.</td>
+              <td data-web="Sitio institucional">Hasta 5 subpáginas, como Nosotros, Servicios y Contacto.</td>
+              <td data-web="Sitio dinámico / e-commerce">Se generan desde una base de datos: una por producto o publicación.</td>
+            </tr>
+            <tr>
+              <th scope="row">Contenido</th>
+              <td data-web="Landing page">Fijo y directo, sin distracciones.</td>
+              <td data-web="Sitio institucional">Informativo y ordenado. Cambia poco.</td>
+              <td data-web="Sitio dinámico / e-commerce">Cambia según el usuario, el stock o las publicaciones.</td>
+            </tr>
+            <tr>
+              <th scope="row">Posicionamiento en Google (SEO)</th>
+              <td data-web="Landing page">Acotado: apunta a un tema o a una campaña paga.</td>
+              <td data-web="Sitio institucional">Bueno: cada servicio puede posicionarse por separado.</td>
+              <td data-web="Sitio dinámico / e-commerce">El más amplio: cada producto o artículo puede aparecer.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tiempo y costo</th>
+              <td data-web="Landing page">Rápida y económica.</td>
+              <td data-web="Sitio institucional">Intermedios.</td>
+              <td data-web="Sitio dinámico / e-commerce">Más tiempo e inversión: lleva programación y pruebas.</td>
+            </tr>
+            <tr>
+              <th scope="row">Mantenimiento</th>
+              <td data-web="Landing page">Muy bajo: ajustar textos o precios cada tanto.</td>
+              <td data-web="Sitio institucional">Bajo o moderado: actualizar fotos, datos o novedades.</td>
+              <td data-web="Sitio dinámico / e-commerce">Alto: seguridad, copias de respaldo y actualizaciones.</td>
+            </tr>
+            <tr>
+              <th scope="row">En el mercado</th>
+              <td data-web="Landing page">$350.000 a $700.000</td>
+              <td data-web="Sitio institucional">$700.000 a $1.500.000</td>
+              <td data-web="Sitio dinámico / e-commerce">Desde US$900</td>
+            </tr>
+            <tr class="compare-price">
+              <th scope="row">Con Plexiweb</th>
+              <td data-web="Landing page">$250.000</td>
+              <td data-web="Sitio institucional">$400.000</td>
+              <td data-web="Sitio dinámico / e-commerce">$600.000</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="compare-note">Los valores de mercado son de referencia, a diciembre de 2026. Dominio y hosting van aparte.</p>
       </div>
     </section>
 
@@ -399,8 +549,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="plexipedidos-inner">
         <div class="plexipedidos-info" data-reveal="left">
           <h2 class="section-title section-title-left">Plexipedidos</h2>
-          <p class="plexipedidos-subtitle">Bot de pedidos por WhatsApp, más fácil para tu negocio.</p>
-          <p class="plexipedidos-desc">Tus clientes arman su pedido desde un catálogo online y lo envían directo a tu WhatsApp. Sin apps, sin instalaciones, sin complicaciones.</p>
+          <p class="plexipedidos-subtitle">Bot de pedidos por WhatsApp, más fácil para su negocio.</p>
+          <p class="plexipedidos-desc">Sus clientes arman su pedido desde un catálogo online y lo envían directo al WhatsApp de su negocio. Sin apps, sin instalaciones, sin complicaciones.</p>
           <div class="plexipedidos-actions">
             <a href="https://plexi.com.ar" target="_blank" rel="noopener" class="btn btn-primary">Ver Plexipedidos</a>
             <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20mi%20bot%20de%20pedidos%20por%20WhatsApp" data-cta="bot-pedidos" class="btn btn-secondary">Quiero mi bot de pedidos</a>
@@ -430,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <div class="footer-links">
-      <div class="footer-title">Plexiweb en tu país</div>
+      <div class="footer-title">Plexiweb en su país</div>
       <nav class="footer-nav">
         <a href="https://web.plexi.com.ar">Argentina (ES)</a>
         <a href="https://plexiweb.app">Estados Unidos (EN)</a>
@@ -446,7 +596,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Preferencias de cookies" aria-hidden="true">
     <div class="cookie-card">
-      <p class="cookie-text">Usamos cookies para mejorar tu experiencia y entender cómo usás el sitio.</p>
+      <p class="cookie-text">Usamos cookies para mejorar su experiencia y entender cómo usa el sitio.</p>
 
       <div class="cookie-settings-panel" id="cookie-settings-panel" hidden>
         <label class="cookie-toggle">
@@ -469,7 +619,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
-  <script src="metricas.js" defer></script>
+  <script src="js/metricas.js" defer></script>
   <script src="js/script.js" defer></script>
 </body>
 </html>

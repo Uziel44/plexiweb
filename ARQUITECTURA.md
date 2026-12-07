@@ -42,25 +42,25 @@ Estado real del proyecto: **HTML estático servido tal cual**, sin Vite ni ning�
 - [x] `twitter:card` agregado.
 - [x] `<link rel="canonical">` agregado (`https://web.plexi.com.ar/`).
 - [x] JSON-LD `LocalBusiness` agregado.
-- [x] Favicon y `apple-touch-icon` apuntan a `assets/logo/logo-round.png` (versión recortada en círculo de `logo-dark.png`, el isotipo "P" de la marca). El `logo.png` (paralelogramo) anterior quedó sin uso.
+- [x] Favicon y `apple-touch-icon` apuntan a `assets/logo/logo-round.png` (versión recortada en círculo de `logo-dark.png`, el isotipo "P" de la marca). El `logo.png` (paralelogramo) anterior no se usaba y se movió a `03plexiweb/otros/`.
 - [x] `theme-color` agregado.
-- [x] `og:image`/`twitter:image`/JSON-LD `image` apuntaban a `assets/02.jpeg`, que no existía en el repo (asset roto real, no solo un ítem de checklist) — se copió el archivo correcto a `assets/02.jpeg` dentro del repo.
+- [x] `og:image`/`twitter:image`/JSON-LD `image` apuntaban a `assets/02.jpeg`, que no existía en el repo (asset roto real, no solo un ítem de checklist) — se copió el archivo correcto a `assets/02.jpeg` dentro del repo. Hoy esa imagen es `assets/og-image.png`; `02.jpeg` ya no se usaba y se movió a `03plexiweb/otros/`.
 - [x] `og:url`, `canonical` y JSON-LD `url`/`image` apuntaban a `plexiweb.pages.dev`, dominio que no resuelve (`NXDOMAIN`) — corregidos a `https://web.plexi.com.ar/`, el dominio real donde está publicado el sitio (DNS → GitHub Pages). `og:image`/`twitter:image`/JSON-LD `image` también pasaron de ruta relativa a absoluta: Open Graph y Twitter Cards requieren URL absoluta para resolver la imagen de forma confiable.
 - [x] `robots.txt` y `sitemap.xml` agregados en la raíz (no existían). `robots.txt` permite todo y referencia el sitemap; `sitemap.xml` declara la única URL real del sitio.
 
 ## 6. Rendimiento
 
-- [x] Imágenes del portfolio (`assets/home/*.png`) con `width`/`height` explícitos.
+- [x] Imágenes del portfolio (`assets/home/`) con `width`/`height` explícitos.
 - [x] `loading="lazy"` agregado a todas las imágenes del portfolio salvo la primera (Electrotest, visible sin scroll).
 - [x] `preconnect` a `fonts.gstatic.com` agregado.
 - [ ] Bootstrap Icons se carga completo vía CDN (`cdnjs`) solo para unos pocos íconos — evaluar si conviene un sprite/subset propio si el peso importa.
-- [ ] Revisar peso real de `assets/home/*.png` y de las imágenes en `assets/images/` — fotos sin optimizar pueden pesar cientos de KB cada una.
+- [ ] Revisar peso real de las imágenes de `assets/home/` — fotos sin optimizar pueden pesar cientos de KB cada una.
 - [ ] GTM se carga sync-blocking en el `<head>` (patrón estándar de Google) — aceptar el costo o evaluar `defer` si el LCP se ve afectado.
-- [ ] `assets/home/verax.png` es en realidad un JPEG con extensión `.png` (detectado por firma de archivo) — funciona pero es engañoso; renombrar a `.jpg` si se vuelve a tocar ese asset.
+- [x] `assets/home/verax.png` (un JPEG con extensión `.png`) ya no se usaba; se movió a `03plexiweb/otros/`.
 
 ## 7. Contenido e imágenes: procedencia
 
-- [ ] Confirmar que `assets/home/*.png` (capturas de los proyectos del portfolio: Electrotest, Miyen dj, Plexi Gestión, Ilha Grande, Datovivo, Verax) sean del propio Plexiweb (son screenshots de trabajos propios, no stock — bajo riesgo).
+- [ ] Confirmar que las imágenes de `assets/home/` (capturas de los proyectos del portfolio: Electrotest, Miyen dj, Plexi Gestión, Ilha Grande, Datovivo, Verax) sean del propio Plexiweb (son screenshots de trabajos propios, no stock — bajo riesgo).
 - [ ] Hay imágenes sueltas fuera del repo (`02.jpeg`, `09.jpeg` en `03plexiweb/plexiweb/`, un nivel arriba de este repo git) — si se usan en el sitio, migrarlas a `assets/` dentro del repo; si no se usan, son basura de trabajo y no deberían confundirse con la fuente real.
 - [ ] Agregar `onerror`/fallback a imágenes que dependan de fuentes externas (ninguna imagen del sitio parece ser externa hoy — todo vive en `assets/`, lo cual es bueno).
 
@@ -73,7 +73,7 @@ Estado real del proyecto: **HTML estático servido tal cual**, sin Vite ni ning�
 ## 9. Documentación del proyecto
 
 - [x] `README.md` creado: cómo previsualizar localmente, deploy (Cloudflare Pages, `plexiweb.pages.dev`), y el flujo para agregar un proyecto nuevo al carrusel de portfolio.
-- [ ] Documentar por qué existe `assets/home/` separado de `assets/images/` (naming no obvio por el código).
+- [x] Carpetas ordenadas y documentadas en `README.md`: `css/` y `js/` incluyen los archivos del panel y las métricas; `assets/` solo tiene lo que la web usa. Lo demás está fuera del repo, en `03plexiweb/otros/`.
 
 ## 10. Control de versiones
 

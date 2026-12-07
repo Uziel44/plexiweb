@@ -557,11 +557,119 @@ section[id] { scroll-margin-top: 80px; }
 
 .price-card-body { flex: 1; }
 
-.price-card .btn { margin-top: 18px; padding-left: 12px; padding-right: 12px; }
+.price-card .btn { margin-top: 18px; padding-left: 6px; padding-right: 6px; }
+
+/* Botón de una tarjeta que abre su detalle debajo de todas */
+.price-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 11px 8px;
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  background: none;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+.price-toggle:hover { background: var(--accent-soft); }
+.price-toggle::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.price-toggle[aria-expanded="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.price-toggle[aria-expanded="true"]::after { transform: translateY(2px) rotate(225deg); }
+
+/* Detalle: qué es la web y cuánto cuesta. Ocupa el mismo ancho que las tarjetas. */
+.price-detail {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 24px auto 0;
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: #fff;
+  scroll-margin: 90px 0 16px; /* arriba queda la cabecera fija */
+}
+.price-detail[hidden] { display: none; }
+.price-detail-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.price-detail-close:hover { background: var(--accent-soft); color: var(--accent); }
+.price-detail-title { margin: 0; padding-right: 40px; font-family: var(--font-display); font-size: 20px; font-weight: 600; }
+.price-points {
+  margin: 18px 0 0;
+  padding-left: 22px;
+  list-style: decimal;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.price-points li { margin-bottom: 8px; break-inside: avoid; }
+.price-offer { margin-top: 16px; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; }
+.price-market { margin: 0; font-size: 15px; font-weight: 600; }
+.price-lead { margin: 6px 0 0; font-size: 14px; color: var(--ink-soft); }
+.price-final { font-size: 40px; font-weight: 700; line-height: 1.2; }
+.price-note { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-faint); }
+.price-offer .btn { margin-top: 18px; }
+
+/* En pantalla ancha: la lista a la izquierda y el precio a la derecha. */
+@media (min-width: 901px) {
+  .price-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    grid-template-rows: auto 1fr;
+    column-gap: 32px;
+  }
+  .price-detail-title { grid-column: 1 / -1; }
+  .price-offer { align-self: start; margin-top: 18px; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--border); }
+}
+@media (min-width: 1251px) {
+  .price-points { columns: 2; column-gap: 48px; }
+}
+
+/* Comparativa de las tres webs */
+.price-compare-toggle { width: fit-content; margin: 24px auto 0; padding: 12px 26px; }
+.price-compare:not([hidden]) { display: block; }
+.compare-table { width: 100%; margin-top: 18px; border-collapse: collapse; table-layout: fixed; font-size: 14px; line-height: 1.5; text-align: left; }
+.compare-table th, .compare-table td { padding: 12px 10px; border-bottom: 1px solid var(--border); vertical-align: top; overflow-wrap: break-word; }
+.compare-table th { font-weight: 600; color: var(--ink); text-align: left; }
+.compare-table thead th:first-child { width: 22%; }
+.compare-table td { color: var(--ink-soft); }
+.compare-price td { font-size: 20px; font-weight: 700; color: var(--accent); }
+.compare-note { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-faint); }
+
+/* En celular no entran cuatro columnas: cada característica es un bloque y cada dato lleva el nombre de la web. */
+@media (max-width: 900px) {
+  .compare-table, .compare-table tbody, .compare-table tr, .compare-table th, .compare-table td { display: block; }
+  .compare-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .compare-table tbody tr { padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .compare-table tbody th, .compare-table td { padding: 0; border: 0; }
+  .compare-table td { margin-top: 10px; }
+  .compare-table td::before { content: attr(data-web); display: block; font-size: 12px; font-weight: 600; color: var(--accent); }
+}
 
 /* Las 4 cards no entran en una fila: se arman de a 2, para que ninguna quede sola. */
 @media (max-width: 1250px) {
-  .pricing-grid { max-width: 704px; }
+  .pricing-grid, .price-detail { max-width: 704px; }
 }
 
 /* ---------- Videos (Shorts) ---------- */
@@ -830,6 +938,7 @@ section[id] { scroll-margin-top: 80px; }
   .pricing-grid { flex-direction: column; align-items: center; }
   .price-card { flex: none; width: 100%; max-width: 420px; }
   .price-card-featured { order: -1; }
+  .price-detail { max-width: 420px; padding: 24px; }
 
   .testimonials-track { justify-content: flex-start; }
   .testimonial-card { width: 85vw; max-width: 320px; scroll-snap-align: start; }

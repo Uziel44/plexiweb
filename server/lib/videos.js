@@ -19,7 +19,7 @@ const YOUTUBE_ID = /^[\w-]{11}$/;
 const VIDEO_ID = /^v_[a-z0-9]{4,20}$/;
 
 const invalid = (message, field) => new AdminError(400, 'dato_invalido', message, field);
-const unreachable = () => new AdminError(503, 'youtube_no_responde', 'No pudimos consultar a YouTube. Probá de nuevo en un momento.', 'link');
+const unreachable = () => new AdminError(503, 'youtube_no_responde', 'No pudimos consultar a YouTube. Pruebe de nuevo en un momento.', 'link');
 const notFound = () => new AdminError(404, 'no_encontrado', 'Ese video ya no existe. Actualizamos la lista.');
 const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
 
@@ -114,7 +114,7 @@ function createVideoStore({ dataDir, seedPath = path.join(__dirname, 'seed-video
   async function resolve(input, previous) {
     if (!isObject(input)) throw invalid('Faltan los datos del video.');
     const id = youtubeId(input.link);
-    if (!id) throw invalid('Link: pegá el link de un video de YouTube (ej: https://youtube.com/shorts/…).', 'link');
+    if (!id) throw invalid('Link: pegue el link de un video de YouTube (ej: https://youtube.com/shorts/…).', 'link');
     const title = cleanText(input.title, 'Título', TITLE_MAX);
     // Cambiar solo el título no necesita volver a preguntarle a YouTube.
     if (previous?.youtubeId === id && title) return { youtubeId: id, title, thumb: previous.thumb };
@@ -148,7 +148,7 @@ function createVideoStore({ dataDir, seedPath = path.join(__dirname, 'seed-video
     async create(input) {
       const data = await resolve(input); // la consulta a YouTube va fuera de la fila de escrituras
       return mutate((videos) => {
-        if (videos.length >= MAX_VIDEOS) throw invalid(`Ya hay ${MAX_VIDEOS} videos, que es el máximo. Eliminá alguno para sumar otro.`);
+        if (videos.length >= MAX_VIDEOS) throw invalid(`Ya hay ${MAX_VIDEOS} videos, que es el máximo. Elimine alguno para sumar otro.`);
         checkRepeated(videos, data.youtubeId);
         const video = { id: `v_${crypto.randomBytes(5).toString('hex')}`, ...data };
         return { videos: [...videos, video], result: video };
@@ -184,7 +184,7 @@ function createVideoStore({ dataDir, seedPath = path.join(__dirname, 'seed-video
         }
         const byId = new Map(videos.map((video) => [video.id, video]));
         if (ids.length !== videos.length || new Set(ids).size !== ids.length || ids.some((id) => !byId.has(id))) {
-          throw new AdminError(409, 'lista_desactualizada', 'La lista cambió mientras la editabas. La actualizamos: probá de nuevo.');
+          throw new AdminError(409, 'lista_desactualizada', 'La lista cambió mientras la editaba. La actualizamos: pruebe de nuevo.');
         }
         return { videos: ids.map((id) => byId.get(id)), result: undefined };
       }),

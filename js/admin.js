@@ -41,11 +41,11 @@
   }
   const errorText = (status) => ({
     404: 'Esa tarjeta ya no existe. Actualizamos la lista.',
-    413: 'La imagen es demasiado grande. Probá con otra.',
-    415: 'Ese tipo de archivo no sirve. Usá una imagen JPG, PNG o WebP.',
-    429: 'Demasiados intentos. Esperá unos minutos e intentá de nuevo.',
+    413: 'La imagen es demasiado grande. Pruebe con otra.',
+    415: 'Ese tipo de archivo no sirve. Use una imagen JPG, PNG o WebP.',
+    429: 'Demasiados intentos. Espere unos minutos e intente de nuevo.',
     503: 'El panel todavía no está habilitado en el servidor.',
-  }[status] || `Algo salió mal (código ${status}). Intentá de nuevo en un momento.`);
+  }[status] || `Algo salió mal (código ${status}). Intente de nuevo en un momento.`);
 
   // Llamada a la API. Si el servidor dice 401 (fuera del login) la sesión venció: vuelve al login.
   const api = async (path, { method = 'GET', json, body, type } = {}) => {
@@ -57,10 +57,10 @@
 
     let res;
     try { res = await fetch(path, { method, headers, body: payload }); }
-    catch (_) { throw new ApiError(0, 'No hay conexión con el servidor. Revisá tu internet e intentá de nuevo.'); }
+    catch (_) { throw new ApiError(0, 'No hay conexión con el servidor. Revise su internet e intente de nuevo.'); }
 
     if (res.status === 401 && path !== '/api/login') {
-      showLogin('Tu sesión venció. Entrá de nuevo.');
+      showLogin('Su sesión venció. Ingrese de nuevo.');
       throw new ApiError(401, '');
     }
     let data = null;
@@ -73,7 +73,7 @@
     return data;
   };
   const expired = (err) => err instanceof ApiError && err.status === 401;
-  const messageOf = (err) => (err instanceof ApiError ? err.message : 'Algo salió mal. Intentá de nuevo.');
+  const messageOf = (err) => (err instanceof ApiError ? err.message : 'Algo salió mal. Intente de nuevo.');
 
   // ---- Entrar / salir ----
   function showLogin(message = '') {
@@ -165,9 +165,9 @@
   const DEVICES = { m: 'Celular', d: 'Computadora' };
   const CTAS = {
     header: 'Botón “Agendar reunión” (arriba)',
-    hero: 'Botón “Contactanos” (portada)',
+    hero: 'Botón “Contáctenos” (portada)',
     'precio-landing': 'Precios: “Quiero mi landing page”',
-    'precio-estatico': 'Precios: “Quiero mi sitio estático”',
+    'precio-estatico': 'Precios: “Quiero mi sitio institucional”',
     'precio-dinamico': 'Precios: “Quiero mi sitio dinámico”',
     'precio-reunion': 'Precios: “Coordinar una reunión”',
     'bot-pedidos': '“Quiero mi bot de pedidos”',
@@ -224,7 +224,7 @@
     );
     body.append(two2);
 
-    body.append(el('p', 'foot', 'Tus propias visitas desde este navegador no se cuentan, ni las de quien rechazó las cookies analíticas. No se guarda ningún dato personal de quienes visitan la web. Para medir un enlace en particular (por ejemplo el de Instagram) agregale ?utm_source=instagram.'));
+    body.append(el('p', 'foot', 'Sus propias visitas desde este navegador no se cuentan, ni las de quien rechazó las cookies analíticas. No se guarda ningún dato personal de quienes visitan la web. Para medir un enlace en particular (por ejemplo el de Instagram) agréguele ?utm_source=instagram.'));
   }
 
   async function loadMetricas() {
@@ -284,7 +284,7 @@
     num.title = `Lugar ${index + 1}`;
     const grip = el('span', 'grip', '⠿');
     grip.setAttribute('aria-hidden', 'true');
-    grip.title = 'Arrastrá para cambiar de lugar';
+    grip.title = 'Arrastre para cambiar de lugar';
 
     const thumb = el('div', 'thumb');
     const img = el('img');
@@ -348,7 +348,7 @@
 
   function renderCards(focusId, focusWhat) {
     list.replaceChildren(...cards.map(cardItem));
-    if (!cards.length) list.append(el('li', 'muted', 'No hay tarjetas. Creá la primera con “Nueva tarjeta”.'));
+    if (!cards.length) list.append(el('li', 'muted', 'No hay tarjetas. Cree la primera con “Nueva tarjeta”.'));
     if (focusId) {
       // Tras mover una tarjeta con las flechas el foco sigue en la misma flecha (si todavía se puede mover)
       const li = list.querySelector(`[data-id="${focusId}"]`);
@@ -472,7 +472,7 @@
       msg.textContent = `Imagen lista (${Math.max(1, Math.round(blob.size / 1024))} KB). Si es una captura larga, queda marcado el deslizamiento.`;
     } catch (_) {
       msg.textContent = original;
-      eMsg.textContent = 'No pudimos leer ese archivo. Probá con una imagen JPG, PNG o WebP.';
+      eMsg.textContent = 'No pudimos leer ese archivo. Pruebe con una imagen JPG, PNG o WebP.';
     }
   });
 
@@ -480,8 +480,8 @@
     e.preventDefault();
     if (saving) return;
     const title = $('#f-titulo').value.trim();
-    if (!title) { eMsg.textContent = 'Poné un título.'; $('#f-titulo').focus(); return; }
-    if (!image) { eMsg.textContent = 'Elegí una imagen para la tarjeta.'; return; }
+    if (!title) { eMsg.textContent = 'Ponga un título.'; $('#f-titulo').focus(); return; }
+    if (!image) { eMsg.textContent = 'Elija una imagen para la tarjeta.'; return; }
 
     saving = true;
     const isNew = !editing; // el diálogo vacía `editing` al cerrarse: se anota antes
@@ -637,7 +637,7 @@
 
   function renderVideos(focusId, focusWhat) {
     vList.replaceChildren(...videos.map(videoItem));
-    if (!videos.length) vList.append(el('li', 'muted', 'No hay videos: la sección no se muestra en la web. Sumá uno con “Nuevo video”.'));
+    if (!videos.length) vList.append(el('li', 'muted', 'No hay videos: la sección no se muestra en la web. Sume uno con “Nuevo video”.'));
     if (focusId) {
       // Tras mover un video el foco sigue en la misma flecha (si todavía se puede mover)
       const li = vList.querySelector(`[data-id="${focusId}"]`);
@@ -690,7 +690,7 @@
     e.preventDefault();
     if (savingVideo) return;
     const link = $('#v-link').value.trim();
-    if (!link) { vEditorMsg.textContent = 'Pegá el link del video.'; $('#v-link').focus(); return; }
+    if (!link) { vEditorMsg.textContent = 'Pegue el link del video.'; $('#v-link').focus(); return; }
 
     savingVideo = true;
     const current = editingVideo;

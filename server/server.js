@@ -73,7 +73,7 @@ function createApp({
     return next();
   });
 
-  const limit = (limiter, name, message = 'Demasiados intentos. Esperá un minuto y probá de nuevo.') => (req, res, next) => {
+  const limit = (limiter, name, message = 'Demasiados intentos. Espere un minuto y pruebe de nuevo.') => (req, res, next) => {
     const result = limiter.check(req.ip);
     if (result.ok) return next();
     logger.warn('rate_limit', { route: name, requestId: req.id });
@@ -105,7 +105,7 @@ function createApp({
   // Panel (/admin.html): un usuario, sesion con JWT de 12 h.
   app.post(
     '/api/login',
-    limit(loginLimiter, 'login', 'Demasiados intentos. Probá de nuevo en unos minutos.'),
+    limit(loginLimiter, 'login', 'Demasiados intentos. Pruebe de nuevo en unos minutos.'),
     requireJson,
     jsonBody,
     async (req, res) => {
@@ -127,7 +127,7 @@ function createApp({
   const admin = express.Router();
   admin.use((req, res, next) => {
     if (!auth.enabled) return res.status(503).json(errorBody('panel_no_configurado', 'El panel todavía no está habilitado en el servidor.'));
-    if (!auth.isValidRequest(req)) return res.status(401).json(errorBody('no_autorizado', 'La sesión no es válida o caducó. Iniciá sesión de nuevo.'));
+    if (!auth.isValidRequest(req)) return res.status(401).json(errorBody('no_autorizado', 'La sesión no es válida o caducó. Inicie sesión de nuevo.'));
     return next();
   });
   admin.get('/metrics', (req, res) => res.json(summarize({ events: metrics.readEvents(), now: now() })));
@@ -159,7 +159,7 @@ function createApp({
   admin.post(
     '/images',
     (req, res, next) => {
-      if (!req.is(UPLOAD_TYPES)) return res.status(415).json(errorBody('tipo_no_soportado', 'Subí una imagen JPG, PNG o WebP.'));
+      if (!req.is(UPLOAD_TYPES)) return res.status(415).json(errorBody('tipo_no_soportado', 'Suba una imagen JPG, PNG o WebP.'));
       return next();
     },
     express.raw({ type: UPLOAD_TYPES, limit: '8mb' }),
@@ -184,7 +184,7 @@ function createApp({
       return res.status(400).json(errorBody('json_invalido', 'El cuerpo no es un JSON válido.'));
     }
     logger.error('error_interno', { requestId: req.id, reason: err.message });
-    return res.status(500).json(errorBody('error_interno', 'Ocurrió un error. Probá de nuevo en unos minutos.'));
+    return res.status(500).json(errorBody('error_interno', 'Ocurrió un error. Pruebe de nuevo en unos minutos.'));
   });
 
   return app;

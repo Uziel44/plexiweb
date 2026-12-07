@@ -107,10 +107,10 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
 
   function checkImage(value) {
     if (typeof value !== 'string' || !(STATIC_IMAGE.test(value) || UPLOADED_IMAGE.test(value))) {
-      throw invalid('Imagen: subí una imagen JPG, PNG o WebP.', 'image');
+      throw invalid('Imagen: suba una imagen JPG, PNG o WebP.', 'image');
     }
     if (UPLOADED_IMAGE.test(value) && !fs.existsSync(path.join(dataDir, value))) {
-      throw invalid('Imagen: esa imagen ya no está en el servidor. Subila de nuevo.', 'image');
+      throw invalid('Imagen: esa imagen ya no está en el servidor. Súbala de nuevo.', 'image');
     }
     return value;
   }
@@ -151,7 +151,7 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
 
     create: (input) =>
       mutate((cards) => {
-        if (cards.length >= MAX_CARDS) throw invalid(`Ya hay ${MAX_CARDS} tarjetas, que es el máximo. Eliminá alguna para sumar otra.`);
+        if (cards.length >= MAX_CARDS) throw invalid(`Ya hay ${MAX_CARDS} tarjetas, que es el máximo. Elimine alguna para sumar otra.`);
         const card = { id: `c_${crypto.randomBytes(5).toString('hex')}`, ...parse(input) };
         return { cards: [...cards, card], result: card };
       }),
@@ -184,7 +184,7 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
         }
         const byId = new Map(cards.map((card) => [card.id, card]));
         if (ids.length !== cards.length || new Set(ids).size !== ids.length || ids.some((id) => !byId.has(id))) {
-          throw new AdminError(409, 'lista_desactualizada', 'La lista cambió mientras la editabas. La actualizamos: probá de nuevo.');
+          throw new AdminError(409, 'lista_desactualizada', 'La lista cambió mientras la editaba. La actualizamos: pruebe de nuevo.');
         }
         return { cards: ids.map((id) => byId.get(id)), result: undefined };
       }),
