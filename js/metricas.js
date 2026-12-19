@@ -84,8 +84,11 @@
     if (!(e.target instanceof Element)) return;
     const wa = e.target.closest('a[href^="https://wa.me/"]');
     if (wa) { track('click_whatsapp', { cta: wa.dataset.cta || 'otro' }); return; }
-    const card = e.target.closest('a.portfolio-card');
-    if (card) {
+    // a[data-portfolio]: tarjeta del arco o botón «Visitar la web» de su panel (js/arco.js). Un toque simple en una
+    // tarjeta solo abre su historia: arco.js le hace preventDefault y eso no cuenta como visita al proyecto.
+    // a.portfolio-card: las tarjetas simples de landing.html.
+    const card = e.target.closest('a[data-portfolio], a.portfolio-card');
+    if (card && !e.defaultPrevented) {
       const p = proyecto(card.href);
       if (p) track('click_portfolio', { proyecto: p });
     }

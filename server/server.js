@@ -86,6 +86,9 @@ function createApp({
     return res.status(415).json(errorBody('content_type_invalido', 'Content-Type debe ser application/json.'));
   };
   const jsonBody = express.json({ limit: '4kb', strict: true });
+  // Las tarjetas llevan la historia del cliente (hasta 2500 caracteres, con tildes y emojis pesan más de 4 KB). Solo en
+  // rutas del panel, que exigen sesión: las públicas siguen con el límite chico.
+  const cardBody = express.json({ limit: '16kb', strict: true });
 
   app.get('/api/health', (req, res) => res.json({ ok: true, panel: auth.enabled }));
 
@@ -134,12 +137,12 @@ function createApp({
 
   // Tarjetas del portfolio: alta, edición, baja, orden e imágenes.
   admin.get('/cards', (req, res) => res.json(cards.view()));
-  admin.post('/cards', requireJson, jsonBody, async (req, res) => res.status(201).json(await cards.create(req.body)));
+  admin.post('/cards', requireJson, cardBody, async (req, res) => res.status(201).json(await cards.create(req.body)));
   admin.put('/cards-order', requireJson, jsonBody, async (req, res) => {
     await cards.reorder(isObject(req.body) ? req.body.ids : undefined);
     res.json({ ok: true });
   });
-  admin.put('/cards/:id', requireJson, jsonBody, async (req, res) => res.json(await cards.update(req.params.id, req.body)));
+  admin.put('/cards/:id', requireJson, cardBody, async (req, res) => res.json(await cards.update(req.params.id, req.body)));
   admin.delete('/cards/:id', async (req, res) => {
     await cards.remove(req.params.id);
     res.json({ ok: true });

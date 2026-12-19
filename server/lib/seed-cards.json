@@ -6,7 +6,9 @@
       "description": "Mantenimiento eléctrico alta tensión",
       "link": "https://electrotest.com.ar",
       "image": "assets/home/elec-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Noroeste argentino. Landing page",
+      "story": "Electrotest es una empresa de ingeniería eléctrica que brinda soluciones a estaciones y redes eléctricas de media y alta tensión, con presencia en el noroeste argentino.\n\nSe contactaron con Plexiweb porque buscaban transmitir el profesionalismo que ponen en cada caso en el que trabajan, sobre infraestructura eléctrica crítica donde la continuidad del servicio es fundamental.\n\nSu propuesta combina ingeniería, ensayos eléctricos, diagnóstico de activos y mantenimiento preventivo para identificar condiciones de riesgo y anticipar fallas, con decisiones técnicas basadas en datos del estado de las instalaciones. La web mantiene ese mismo tono: respuestas precisas, seguras y confiables.\n\nLa web presenta con claridad sus servicios: protecciones eléctricas, mantenimiento en media y alta tensión, instalación de equipamiento en campo, sistemas de telecontrol (RTU) y reparaciones especializadas. Muestra también su experiencia en generadoras renovables, estaciones transformadoras y empresas distribuidoras, y sus delegaciones en La Rioja y Catamarca. Un botón invita a contactar directamente a un ingeniero."
     },
     {
       "id": "c_seed02",
@@ -14,7 +16,9 @@
       "description": "Florería y arreglos florales",
       "link": "https://anamariaflowers.com/",
       "image": "assets/home/anamaria-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Miami, Estados Unidos. Sitio dinámico",
+      "story": "Angela, la dueña de Ana María Flowers, en Miami, Estados Unidos, buscaba crear una tienda online que reflejara todos los detalles que transmite en cada arreglo floral.\n\nQuería explicar cómo cada pieza es especial para cada momento: no se trata solo de vender flores, sino de acompañar un cumpleaños, un aniversario, una felicitación o una despedida.\n\nCreamos una web donde cada arreglo tiene su descripción y puede elegirse por ocasión, desde peonías rosas y hortensias fucsia hasta rosas blancas y tulipanes color durazno. El pedido se resuelve en tres pasos: elegir el arreglo, contar los detalles por WhatsApp (destinatario, dirección, fecha y mensaje de la tarjeta) y recibirlo diseñado a mano y entregado con cuidado. La web está disponible en inglés, español y ruso.\n\nCada ocasión tiene su propio carácter: arreglos vibrantes y festivos para los cumpleaños, rosas y composiciones elegantes para los aniversarios y San Valentín, y una sección pensada para las condolencias."
     },
     {
       "id": "c_seed03",
@@ -22,7 +26,9 @@
       "description": "Entretenimiento y shows",
       "link": "https://miyendj.plexiweb.app",
       "image": "assets/home/miy-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Río de Janeiro, Brasil. Landing page",
+      "story": "MIYEN es un DJ argentino de alcance internacional, nacido en Villa Carlos Paz y radicado en Río de Janeiro. Publicaba su contenido en una plataforma editable, como tantas que hay en internet, pero ese método es súper limitado.\n\nPor eso decidió dar un paso hacia la profesionalización de su marketing digital: tener una web propia para presentarse como DJ y productor, con su música y su perfil en un solo lugar. Su bio lo resume así: sets atmosféricos, orgánicos e intensos, con grooves progresivos, para conectar mentes en la pista.\n\nComo su sonido va desde el chill out hasta el psytrance, la web organiza sus sets en series, cada una con su propio estilo: arriba de todo está su último set, y debajo las series Deep Room, Rollercoaster y Casa House. Reúne además su bio, los shows y flyers, el rider técnico y los enlaces a sus redes."
     },
     {
       "id": "c_seed04",
@@ -30,7 +36,9 @@
       "description": "Perfil profesional de escritor",
       "link": "https://septimo.raabta7.org",
       "image": "assets/home/marcoantonioseptimo-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Córdoba, Argentina. Marca personal",
+      "story": "Marco Antonio Séptimo es escritor de Córdoba. Creamos su web de marca personal para destacar su figura y sus servicios, y para que la comunidad de lectores conozca su trayectoria, sus hitos y sus series de libros, con una sección dedicada a su biografía y sus credenciales.\n\nEn ella se encuentran sus libros, entre ellos La Comisaria Alonso, La Inefable, El Códice de los Tagarnas y Pandemic Hyperconnected, además de las obras de arte que comercializa, reunidas en una galería con su colección. También publica sus novedades y los próximos eventos.\n\nComo además es gestor cultural, la web presenta sus cursos y charlas para escritores y sus servicios: asesoría en propiedad intelectual, consultoría para escritores y gestión y curaduría cultural. Desde el menú se llega a Espacio Raabta, la otra web que creamos al mismo tiempo, pensada para que más escritores de Argentina lleguen más lejos."
     },
     {
       "id": "c_seed05",
@@ -38,7 +46,9 @@
       "description": "Ecoturismo aventura",
       "link": "https://ilhagrandeaventura.plexiweb.app/",
       "image": "assets/home/ilha-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Ilha Grande, Brasil. Landing page",
+      "story": "Ilha Grande Aventura es una empresa de experiencias únicas en Ilha Grande, Río de Janeiro, Brasil: trekking hasta el punto más alto de la isla y remadas en canoa hawaiana para vivir la bioluminiscencia, una de las experiencias más increíbles que puede vivir una persona y que solo se da en contados puntos del planeta.\n\nFranco Raffaeli, quien lidera la empresa, quería transmitir esa experiencia única desde el momento en que un visitante entra a su plataforma digital.\n\nCreamos una web que presenta los tours del mar y de la montaña: la canoa hawaiana, con salidas de bioluminiscencia, amanecer y atardecer, y la subida guiada de noche al Pico do Papagaio para ver salir el sol desde la cima. Cada tour explica el punto de encuentro, qué llevar y qué incluye, y se reserva por WhatsApp. En el tour de bioluminiscencia los grupos son chicos, de hasta 6 personas con un instructor, y no hace falta experiencia."
     },
     {
       "id": "c_seed06",
@@ -54,7 +64,9 @@
       "description": "Artículos para bebés",
       "link": "https://verdeaguabebes.plexi.com.ar",
       "image": "assets/home/vergeaguabebes-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Córdoba, Argentina. Tienda online",
+      "story": "Magalí Farías es una emprendedora de Córdoba como tantas en Argentina: se animó a emprender y hoy tiene un retail online de ropa de bebés. Vende por WhatsApp e Instagram, y todas las semanas publica su contenido en redes.\n\nLe iba bien, pero lo que más hacía era republicar y republicar. Cada vez que un cliente consultaba por un producto, tenía que compartir las mismas imágenes y los mismos precios, y cada consulta era a medida. Muchas ni siquiera terminaban en una venta.\n\nCreamos una web a medida para su e-commerce, un catálogo online donde muestra toda la variedad de productos y los talles, explicados con lujo de detalles. Ofrece conjuntos de algodón para bebés y niños de 0 a 4 años, con guía de talles, carrito y envíos a todo el país. Así, lo único que le llega es un cliente que ya decidió, sin que ella ocupe su tiempo de trabajo en responder tantas consultas."
     },
     {
       "id": "c_seed08",
@@ -70,7 +82,9 @@
       "description": "Alojamiento en Tanti, Córdoba",
       "link": "https://rincondenina.plexi.com.ar/",
       "image": "assets/home/rincondenina-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Tanti, Córdoba. Landing page",
+      "story": "Karina, de las cabañas de verano Rincón de Nina, nos contactó para que le hiciéramos una web a medida. Sentía que solo con Airbnb y Booking no lograba transmitir con claridad lo que su lugar representa, y quería más herramientas visuales para comunicarle al turista la calma que generan sus cabañas.\n\nPreparamos un boceto y analizamos más de 20 webs de cabañas de Argentina, Estados Unidos y Francia. De esas referencias tomamos las herramientas que mejor comunican y las aplicamos en su web a medida.\n\nLa web muestra el lugar con una galería y sus puntos destacados (pileta privada, vista al jardín, WiFi gratis y estacionamiento), presenta a Kary como anfitriona y permite reservar directo con ella por WhatsApp o consultar la ficha en Booking. El resultado transmite lo que ella buscaba: un rincón de calma y descanso en las Sierras de Córdoba."
     },
     {
       "id": "c_seed10",
@@ -94,7 +108,9 @@
       "description": "Tejidos artesanales en telar",
       "link": "https://uziel44.github.io/betty/",
       "image": "assets/home/betty-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Córdoba, Argentina. Landing page",
+      "story": "Betty es la web de Beatriz, que teje a mano en telar mantas, bufandas, pashminas, ruanas y sacos de lana pura, siempre a pedido, en Córdoba. Creamos una página que cuenta el oficio y permite encargar una pieza: «Tejido a mano, hilo por hilo».\n\nLa web explica el proceso desde el principio: cada pieza empieza con la urdimbre, montada a mano, y lleva entre una y dos semanas de trabajo, con los flecos anudados uno por uno. Presenta a Beatriz detrás del telar: elige la lana, monta el telar y teje despacio hasta que la pieza queda lista para viajar a su nuevo dueño.\n\nPara encargar hay tres pasos: elegir pieza, color y tamaño; Beatriz la teje; y se envía a todo el país. Cada tipo de pieza tiene su botón para consultar por WhatsApp, donde también se conversan el precio y la entrega, y una sección de preguntas frecuentes sobre tiempos, cuidado de la lana, envíos y formas de pago."
     },
     {
       "id": "c_seed13",
@@ -110,7 +126,9 @@
       "description": "Herrería y trabajos en metal",
       "link": "https://herreriaolmedo.plexi.com.ar",
       "image": "assets/home/herreriaolmedo-full.jpg",
-      "tall": true
+      "tall": true,
+      "place": "Argentina. Landing page",
+      "story": "Herrería Olmedo fabrica a medida portones, rejas, escaleras, barandas y muebles de hierro y madera. Creamos una web de una sola página con una promesa simple, «la medida la ponés vos»: van a la casa, toman las medidas y pasan el presupuesto sin cargo.\n\nMuestra lo que fabrican en seis líneas: portones (corredizos, levadizos y de abrir), rejas y protecciones, escaleras y barandas, muebles de hierro y madera, techos y estructuras, y soldadura y reparaciones, cada una con su botón para consultar por WhatsApp. El trabajo destacado de la galería es un comedero elevado para mascotas, de hierro negro mate y madera.\n\nTambién explica cómo trabajan en cuatro pasos: el cliente cuenta qué necesita, miden en su domicilio, reciben un presupuesto con precio cerrado y materiales definidos, y después fabrican e instalan con garantía. Además informa los materiales, hierro y acero inoxidable, y enlaza a su Instagram y su Facebook."
     },
     {
       "id": "c_seed15",
@@ -118,7 +136,9 @@
       "description": "Veterinaria en General Deheza",
       "link": "https://uziel44.github.io/vetpeirone/",
       "image": "assets/home/vetpeirone.jpg",
-      "tall": false
+      "tall": false,
+      "place": "General Deheza, Córdoba. Landing page",
+      "story": "Maximiliano Peirone es veterinario en el sur de Córdoba, Argentina. Su principal medio digital es Instagram, donde publica su trabajo y sus servicios, y decidió dar un paso más: tener su propia web.\n\nCreamos la web de la Veterinaria Dr. Peirone, de General Deheza, que reúne en un solo lugar lo que publica en sus redes: los servicios que ofrece (consultas, cirugía y castración, ecografía y diagnóstico, vacunas y desparasitación, y atención de caballos, cerdos y ovejas), los alimentos y productos, y los casos clínicos de sus pacientes, con cómo evolucionaron con el tratamiento.\n\nLa web tiene botones para pedir turno por WhatsApp o llamar ahora, y muestra la dirección y el contacto de la veterinaria. Atiende perros, gatos y animales de campo, y explica cada paso a quien la consulta. Mantiene además el vínculo con su Instagram, donde sigue compartiendo casos reales y consejos para cuidar a los animales."
     }
   ]
 }

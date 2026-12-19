@@ -1,0 +1,91 @@
+/* landing.html: la página del enlace de Instagram. Pensada primero para el celular.
+   Usa los colores y las letras de style.css. Lo único llamativo es el cuestionario sobre azul. */
+
+.lp .site-header { padding: 12px 20px; }
+.lp .btn-header { min-height: 40px; }
+.lp-ancho { max-width: 1080px; margin: 0 auto; }
+
+/* ---------- Primera pantalla ---------- */
+.lp-portada { background: var(--accent) var(--blue-video-still) center / cover; color: #fff; padding: 26px 16px 32px; }
+.lp-portada h1 { margin: 0; font-size: clamp(34px, 10vw, 60px); font-weight: 800; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+.lp-portada h1 em { font-weight: 400; letter-spacing: 0; }
+.lp-bajada { max-width: 30em; margin: 10px 0 14px; font-size: 16px; line-height: 1.5; }
+/* Con borde y sin relleno: es una salida secundaria, lo principal es el cuestionario */
+.lp-tipos { min-height: 44px; margin-bottom: 18px; padding: 10px 22px; border: 1px solid rgb(255 255 255 / 0.65); background: transparent; color: #fff; }
+.lp-tipos:hover { background: rgb(255 255 255 / 0.14); }
+.lp-tipos:focus-visible { outline-color: #fff; }
+
+.lp-quiz { scroll-margin-top: 80px; padding: 18px; border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 0 18px 40px rgb(0 16 60 / 0.28); }
+.lp-quiz :focus-visible { outline-color: var(--accent); }
+.lp-quiz h2 { margin: 0 0 14px; font-size: 22px; line-height: 1.25; }
+.lp-quiz h2:focus { outline: none; } /* recibe el foco al avanzar, no es un control */
+
+.lp-progreso { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; font-size: 13px; color: var(--ink-soft); }
+.lp-barra { display: flex; gap: 4px; }
+.lp-barra i { width: 26px; height: 4px; border-radius: 4px; background: var(--border); }
+.lp-barra i.es-hecho { background: var(--accent); }
+
+.lp-opciones { display: grid; gap: 8px; }
+.lp-opciones button {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--border-soft);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.lp-opciones button:hover { border-color: var(--accent); background: var(--accent-soft); }
+.lp-opciones button:active { background: var(--accent); color: #fff; }
+
+.lp-resultado p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; color: var(--ink-soft); }
+.lp-resultado .lp-precio { font-size: 44px; font-weight: 800; line-height: 1.15; color: var(--accent); }
+.lp-resultado .lp-nota { font-size: 13px; color: var(--ink-faint); }
+.lp-enviar { margin-top: 10px; min-height: 52px; }
+.lp-enviar[hidden], .lp-volver[hidden] { display: none; }
+.lp-volver { display: block; margin: 8px auto -6px; padding: 10px 14px; border: 0; background: none; color: var(--accent); font-size: 14px; font-weight: 600; cursor: pointer; }
+.lp-quiz noscript p { margin: 0 0 12px; }
+
+/* ---------- Lo que respalda ---------- */
+.lp-seccion { padding: 40px 20px; }
+.lp-seccion h2 { margin: 0 0 20px; font-size: 28px; font-weight: 800; line-height: 1.15; letter-spacing: -0.01em; }
+
+.lp-trabajos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.lp-trabajos img { height: auto; } /* sin esto manda el alto del HTML y la captura se estira */
+
+.lp-franja { background: var(--bg-alt); }
+.lp-franja figure { margin: 0 auto; }
+.lp-franja blockquote { max-width: 34em; margin: 0 0 16px; font-size: 20px; line-height: 1.5; }
+.lp-franja figcaption { font-size: 14px; color: var(--ink-soft); }
+
+.lp-pasos { counter-reset: paso; }
+.lp-pasos li { counter-increment: paso; display: flex; gap: 16px; align-items: baseline; padding: 16px 0; border-top: 1px solid var(--border); font-size: 17px; line-height: 1.45; }
+.lp-pasos li::before { content: counter(paso); min-width: 22px; font-size: 32px; font-weight: 800; line-height: 1; color: var(--accent); }
+
+.lp-mas { margin-top: 20px; min-height: 48px; }
+
+.lp-cierre { background: var(--accent) var(--blue-video-still) center / cover; color: #fff; text-align: center; }
+.lp-cierre h2 { font-size: 30px; }
+.lp-cierre .btn { background: #fff; color: var(--accent); min-height: 52px; }
+.lp-cierre :focus-visible { outline-color: #fff; }
+
+.lp-pie { padding: 24px 20px 32px; font-size: 13px; color: var(--ink-faint); }
+.lp-pie a { display: inline-block; margin-right: 18px; padding: 8px 0; text-decoration: underline; }
+.lp-pie p { margin: 8px 0 0; }
+
+/* ---------- Computadora ---------- */
+@media (min-width: 901px) {
+  .lp .site-header { padding-left: max(24px, calc((100% - 1080px) / 2)); padding-right: max(24px, calc((100% - 1080px) / 2)); }
+  .lp-portada { padding: 56px 24px 64px; }
+  .lp-portada-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 64px; align-items: center; }
+  .lp-bajada { font-size: 18px; }
+  .lp-quiz { padding: 24px; }
+  .lp-seccion { padding: 56px 24px; }
+  .lp-seccion.lp-ancho { max-width: 1128px; } /* 1080 de contenido, alineado con la cabecera y la portada */
+  .lp-trabajos { grid-template-columns: repeat(4, 1fr); }
+  .lp-pie { padding-left: 24px; padding-right: 24px; }
+}

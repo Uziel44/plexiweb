@@ -8,13 +8,14 @@ Web de Plexiweb. Sitio estático (HTML/CSS/JS), sin build. Tiene un backend chic
 index.html                inicio (/)
 diseño.html               cómo diseñamos una web (/diseño)
 tipos-de-web.html         tipos de web con ejemplos (/tipos-de-web)
+landing.html              página para el enlace de Instagram: cuestionario que recomienda una web (/landing)
 privacidad.html           política de privacidad
 terminos.html             términos y condiciones
 admin.html                panel (/admin.html): métricas, tarjetas y videos
 proceso.html, procesos.html   redirigen enlaces viejos a /diseño
 robots.txt, sitemap.xml   para buscadores
-css/                      style.css (toda la web), proceso.css, tipos.css, legal.css, admin.css (panel)
-js/                       script.js (carruseles, menú, cookies), metricas.js (eventos anónimos), admin.js (panel)
+css/                      style.css (toda la web), proceso.css, tipos.css, landing.css, legal.css, admin.css (panel)
+js/                       script.js (carrusel de videos, menú, cookies), arco.js (carrusel en arco del portfolio), efectos.js (frase que cambia, título gigante, botones magnéticos), landing.js (cuestionario), metricas.js (eventos anónimos), admin.js (panel)
 assets/home/              capturas del portfolio
 assets/logo/              logo
 assets/bg/                video de fondo y su imagen de espera
@@ -51,10 +52,11 @@ Publicado en `https://web.plexi.com.ar/`, en el droplet de DigitalOcean (`167.99
 
 ## Agregar un proyecto al portfolio
 
-Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Tarjetas**. Ahí se crean tarjetas nuevas (se sube la imagen, se escribe título, texto y link), se edita cada una y se cambian de lugar arrastrándolas o con las flechas ↑ ↓. Los cambios se ven en la web al recargarla.
+Desde el panel: `https://web.plexi.com.ar/admin.html` → solapa **Tarjetas**. Ahí se crean tarjetas nuevas (se sube la imagen, se escribe título, lugar y tipo de web, texto corto, link e historia), se edita cada una y se cambian de lugar arrastrándolas o con las flechas ↑ ↓. Los cambios se ven en la web al recargarla.
 
-- La web dibuja las tarjetas del panel en las 4 columnas, de a una por columna en el orden de la lista (en tablet y mobile `initPortfolioColumns` las acomoda en 2 columnas, como siempre).
-- Mientras nadie guarde un cambio en el panel (`GET /api/cards` responde `custom:false`), o si el backend no responde, la web muestra el HTML de `index.html` (`#portfolio-track`/`.portfolio-col`). Ese HTML es también la **semilla** del panel (`server/lib/seed-cards.json`, generada desde él): una vez que el panel guarda algo, editar el HTML ya no cambia lo que se ve.
+- La web muestra las tarjetas en el **carrusel en arco** de “Nuestro Portfolio” (`js/arco.js`), en el orden de la lista, de arriba hacia abajo. La tarjeta elegida es la más grande; gira sola cada pocos segundos (se frena con el mouse o el foco encima, con la historia abierta, con la pestaña oculta y con «reducir movimiento») y se mueve con ▲▼, arrastrando o con el teclado. Con pocas tarjetas (menos de 7 en pantalla ancha, menos de 5 en celular) el arco no da la vuelta: se frena en la primera y en la última.
+- Al tocar una tarjeta se abre su **historia** (campo *Historia*: un párrafo por línea, hasta 2500 caracteres), al costado en pantalla ancha (desde 1000 px) y debajo del arco en celular. Debajo del nombre se ve el *Lugar y tipo de web* y, si está vacío, el *Texto corto*. Una tarjeta sin historia muestra solo nombre, lugar y el botón «Visitar la web» (sale del link; sin link no hay botón). En las métricas, `click_portfolio` cuenta ese botón (y ctrl/clic medio sobre una tarjeta), no el toque que abre la historia.
+- Mientras nadie guarde un cambio en el panel (`GET /api/cards` responde `custom:false`), o si el backend no responde, la web muestra el HTML de `index.html` (`ol.arco-lista`: sin JavaScript queda como grilla, con la historia en un `<details>`). Ese HTML es también la **semilla** del panel (`server/lib/seed-cards.json`, generada desde él): una vez que el panel guarda algo, editar el HTML ya no cambia lo que se ve. Las tarjetas guardadas antes de que existieran *Lugar* e *Historia* toman esos dos datos de la semilla si tienen el mismo link; una historia vaciada a propósito en el panel no vuelve sola.
 - Las imágenes subidas viven en el volumen `plexiweb_data` del droplet (`uploads/`, servidas por `/uploads/*`); las de `assets/home/` son del repo.
 
 ## Video de fondo

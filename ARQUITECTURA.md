@@ -61,7 +61,7 @@ Estado real del proyecto: **HTML estático servido tal cual**, sin Vite ni ning�
 ## 7. Contenido e imágenes: procedencia
 
 - [ ] Confirmar que las imágenes de `assets/home/` (capturas de los proyectos del portfolio: Electrotest, Miyen dj, Plexi Gestión, Ilha Grande, Datovivo, Verax) sean del propio Plexiweb (son screenshots de trabajos propios, no stock — bajo riesgo).
-- [ ] Hay imágenes sueltas fuera del repo (`02.jpeg`, `09.jpeg` en `03plexiweb/plexiweb/`, un nivel arriba de este repo git) — si se usan en el sitio, migrarlas a `assets/` dentro del repo; si no se usan, son basura de trabajo y no deberían confundirse con la fuente real.
+- [ ] Hay imágenes sueltas fuera del repo (`01.jpg` y `09.jpeg` en `03plexiweb/plexiweb/recursos/`, un nivel arriba de este repo git; `02.jpeg` en `03plexiweb/otros/assets/`) — si se usan en el sitio, migrarlas a `assets/` dentro del repo; si no se usan, son basura de trabajo y no deberían confundirse con la fuente real.
 - [ ] Agregar `onerror`/fallback a imágenes que dependan de fuentes externas (ninguna imagen del sitio parece ser externa hoy — todo vive en `assets/`, lo cual es bueno).
 
 ## 8. Analytics y scripts de terceros
@@ -79,7 +79,7 @@ Estado real del proyecto: **HTML estático servido tal cual**, sin Vite ni ning�
 
 - [x] Repo git inicializado, remoto en `https://github.com/Uziel44/plexiweb.git`, rama `main`.
 - [x] `.gitignore` agregado (ver sección 1).
-- [ ] Ojo con la carpeta padre `03plexiweb/plexiweb/` (sin `.git`) que contiene `09.jpeg` suelto y otra carpeta `.qodo/` — no es parte de este repo. Se usó `09.jpeg` como fuente para `assets/02.jpeg` (imagen de tarjeta OG) porque el usuario confirmó que es la imagen correcta; evitar copiar/pegar el resto de esa carpeta asumiendo que es parte del repo.
+- [ ] Ojo con la carpeta padre `03plexiweb/plexiweb/` (sin `.git`) que contiene `recursos/` (`01.jpg`, `09.jpeg`), `comercial/` (propuestas en PDF) y otra carpeta `.qodo/` — no es parte de este repo. Se usó `09.jpeg` como fuente para `assets/02.jpeg` (imagen de tarjeta OG) porque el usuario confirmó que es la imagen correcta; evitar copiar/pegar el resto de esa carpeta asumiendo que es parte del repo.
 
 ## 11. Verificación antes de dar por terminado un cambio
 

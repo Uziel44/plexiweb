@@ -35,6 +35,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <link rel="icon" type="image/png" href="assets/logo/logo-round.png" />
   <link rel="apple-touch-icon" href="assets/logo/logo-round.png" />
 
+  <!-- Avisa al CSS que hay JavaScript, para que reserve el lugar del arco del portfolio (js/arco.js) sin mover nada
+       cuando llegue. Si arco.js no llega en 4 segundos (conexión lenta o error), se quita y la página queda con la
+       lista simple del portfolio; si llega más tarde, arco.js lo vuelve a poner. -->
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      raiz.classList.add('js');
+      setTimeout(function () { if (!raiz.hasAttribute('data-arco-listo')) raiz.classList.remove('js'); }, 4000);
+    })();
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" />
@@ -118,17 +129,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- La portada no lleva animación de entrada: ya está a la vista cuando llega el JS, y ocultarla
          para hacerla entrar se veía como un parpadeo. -->
     <section class="hero">
-      <h1 class="hero-title">Su página <em class="accent-serif">lista para vender</em></h1>
+      <!-- "vender" es la palabra que lee Google. js/efectos.js la cambia por las de data-rota (separadas por |)
+           y deja en el HTML solo la palabra que se está viendo. -->
+      <h1 class="hero-title"><span class="hero-title-linea">Su página</span> <em class="accent-serif hero-title-linea">lista para <span class="rota" data-rota="vender|comunicar|convencer|ofrecer|explicar|automatizar">vender</span></em></h1>
       <p class="hero-subtitle">Con una estrategia clara: atraer, generar confianza y cerrar la venta.</p>
 
       <ol class="hero-steps">
-        <li>1. Su cliente ve su producto y le atrae</li>
-        <li>2. Confía en su marca</li>
-        <li><strong>3. Le escribe para comprar</strong></li>
+        <li>Su cliente ve su producto y le atrae</li>
+        <li>Confía en su marca</li>
+        <li>Le escribe para comprar</li>
       </ol>
-
-      <p class="hero-question">Diseño, desarrollo y SEO. Su página online sin vueltas</p>
-      <p class="hero-subquestion"> venda las 24hs  A TODO EL PAIS.</p>
 
       <div class="hero-actions">
         <a href="https://wa.me/5493517732496?text=Hola%2C%20quiero%20coordinar%20una%20reunion" data-cta="hero" class="btn btn-primary">Contáctenos</a>
@@ -136,95 +146,179 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </section>
 
-    <section class="portfolio" id="portfolio">
-      <h2 class="section-title">Nuestro Portfolio</h2>
+    <!-- Dos cintas con los servicios, en sentidos opuestos. Son decorativas (aria-hidden): el texto de cada
+         servicio también está en "Costo de nuestro servicio". Cada grupo va dos veces para que el bucle no se corte. -->
+    <div class="cintas" aria-hidden="true">
+      <div class="cinta"><div class="cinta-grupo"><span>Landing page</span><span>Sitio institucional</span><span>Sitio dinámico</span><span>Tienda online</span><span>Reservas</span><span>Blog</span></div><div class="cinta-grupo"><span>Landing page</span><span>Sitio institucional</span><span>Sitio dinámico</span><span>Tienda online</span><span>Reservas</span><span>Blog</span></div></div>
+      <div class="cinta cinta-inversa"><div class="cinta-grupo"><span>SEO</span><span>Analítica</span><span>WhatsApp</span><span>Panel propio</span><span>Celulares</span><span>Online 24 hs</span></div><div class="cinta-grupo"><span>SEO</span><span>Analítica</span><span>WhatsApp</span><span>Panel propio</span><span>Celulares</span><span>Online 24 hs</span></div></div>
+    </div>
 
-      <!-- Columnas con parallax: cada una se desplaza a distinta velocidad
-           mientras el usuario scrollea la página (como el showcase de
-           tiendanube.com), no es movimiento automático. 4 columnas en
-           desktop; en tablet y mobile (≤900px) initPortfolioColumns reparte
-           las cards de la 3ra y la 4ta columna entre la 1ra y la 2da y las
-           oculta, para no perder webs del portfolio en pantallas chicas. Para sumar
-           un proyecto nuevo alcanza con agregar otra <a class="portfolio-card">
-           en cualquier columna, no hace falta tocar CSS ni JS. -->
-      <div class="portfolio-columns">
-        <div class="portfolio-col" data-parallax="-0.06">
-          <a href="https://electrotest.com.ar" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/elec-full.jpg" alt="Electrotest" loading="lazy">
-            <div class="portfolio-desc">Mantenimiento eléctrico alta tensión</div>
-          </a>
-          <a href="https://ilhagrandeaventura.plexiweb.app/" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/ilha-full.jpg" alt="Ilha Grande" loading="lazy">
-            <div class="portfolio-desc">Ecoturismo aventura</div>
-          </a>
-          <a href="https://rincondenina.plexi.com.ar/" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/rincondenina-full.jpg" alt="Rincón de Nina" loading="lazy">
-            <div class="portfolio-desc">Alojamiento en Tanti, Córdoba</div>
-          </a>
-          <a href="https://usados.plexi.com.ar" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/ventausadoshernan-full.jpg" alt="Venta Usados Hernán" loading="lazy">
-            <div class="portfolio-desc">Venta de usados</div>
-          </a>
-        </div>
+    <section class="portfolio" id="portfolio" aria-labelledby="portfolio-titulo">
+      <h2 class="portfolio-titulo" id="portfolio-titulo"><span>Nuestro</span> <span>Portfolio</span></h2>
 
-        <div class="portfolio-col" data-parallax="0.08">
-          <a href="https://anamariaflowers.com/" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/anamaria-full.jpg" alt="Ana Maria Flowers" loading="lazy">
-            <div class="portfolio-desc">Florería y arreglos florales</div>
-          </a>
-          <a href="https://clubandinovcp.plexiweb.app/" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/clubvcp-full.jpg" alt="Club Andino VCP" loading="lazy">
-            <div class="portfolio-desc">Club de escalada y trekking</div>
-          </a>
-          <a href="https://gestion.plexi.com.ar" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/gest-full.jpg" alt="Plexi Gestión" loading="lazy">
-            <div class="portfolio-desc">Asesoramiento de administración</div>
-          </a>
-          <a href="https://herreriaolmedo.plexi.com.ar" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/herreriaolmedo-full.jpg" alt="Herrería Olmedo" loading="lazy">
-            <div class="portfolio-desc">Herrería y trabajos en metal</div>
-          </a>
-        </div>
-
-        <div class="portfolio-col" data-parallax="-0.1">
-          <a href="https://miyendj.plexiweb.app" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/miy-full.jpg" alt="M I Y E N dj" loading="lazy">
-            <div class="portfolio-desc">Entretenimiento y shows</div>
-          </a>
-          <a href="https://verdeaguabebes.plexi.com.ar" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/vergeaguabebes-full.jpg" alt="Verge Agua Bebés" loading="lazy">
-            <div class="portfolio-desc">Artículos para bebés</div>
-          </a>
-          <a href="https://uziel44.github.io/datovivo" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/dato-full.jpg" alt="Datovivo" loading="lazy">
-            <div class="portfolio-desc">Blog de análisis estadísticos</div>
-          </a>
-          <a href="https://uziel44.github.io/vetpeirone/" class="portfolio-card">
-            <img src="assets/home/vetpeirone.jpg" alt="Veterinaria Dr. Peirone" loading="lazy">
-            <div class="portfolio-desc">Veterinaria en General Deheza</div>
-          </a>
-        </div>
-
-        <div class="portfolio-col" data-parallax="0.06">
-          <a href="https://septimo.raabta7.org" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/marcoantonioseptimo-full.jpg" alt="Marco Antonio Séptimo" loading="lazy">
-            <div class="portfolio-desc">Perfil profesional de escritor</div>
-          </a>
-          <a href="https://verax-duediligence.pages.dev/" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/verax-full.jpg" alt="Verax Due Diligence" loading="lazy">
-            <div class="portfolio-desc">Investigación y due diligence</div>
-          </a>
-          <a href="https://uziel44.github.io/betty/" class="portfolio-card portfolio-card--scroll">
-            <img src="assets/home/betty-full.jpg" alt="Betty Tejidos" loading="lazy">
-            <div class="portfolio-desc">Tejidos artesanales en telar</div>
-          </a>
-          <!-- Pendiente: FreddTur está comentado porque assets/home/freddtur.png
-               no existe todavía. Agregar la imagen y descomentar la card.
-          <a href="https://freddtur.plexiweb.app" class="portfolio-card">
-            <img src="assets/home/freddtur.png" alt="FreddTur" loading="lazy">
-            <div class="portfolio-desc">Agencia de viajes</div>
-          </a>
-          -->
+      <!-- Arco vertical de webs (js/arco.js). Esta lista es la de respaldo y la semilla del panel
+           (server/lib/seed-cards.json, tiene que coincidir): sin JavaScript se ve como una grilla simple, con la historia
+           desplegable; con JavaScript las mismas tarjetas se ubican sobre el arco. Si el panel (/admin.html, solapa
+           "Tarjetas") guardó una lista propia, reemplaza a esta: editar el HTML ya no cambia lo que se ve.
+           "Lugar y tipo de web" va en <small> y la historia en <details> (los párrafos van en <p>). -->
+      <div class="arco-bloque">
+        <div class="arco" data-arco role="group" aria-label="Webs de nuestro portfolio">
+          <ol class="arco-lista">
+            <li class="arco-item">
+              <a class="arco-card" href="https://electrotest.com.ar" data-portfolio>
+                <img src="assets/home/elec-full.jpg" alt="Captura de la web de Electrotest" loading="lazy">
+                <span class="arco-cap"><b>Electrotest</b><small>Noroeste argentino. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Electrotest es una empresa de ingeniería eléctrica que brinda soluciones a estaciones y redes eléctricas de media y alta tensión, con presencia en el noroeste argentino.</p>
+                <p>Se contactaron con Plexiweb porque buscaban transmitir el profesionalismo que ponen en cada caso en el que trabajan, sobre infraestructura eléctrica crítica donde la continuidad del servicio es fundamental.</p>
+                <p>Su propuesta combina ingeniería, ensayos eléctricos, diagnóstico de activos y mantenimiento preventivo para identificar condiciones de riesgo y anticipar fallas, con decisiones técnicas basadas en datos del estado de las instalaciones. La web mantiene ese mismo tono: respuestas precisas, seguras y confiables.</p>
+                <p>La web presenta con claridad sus servicios: protecciones eléctricas, mantenimiento en media y alta tensión, instalación de equipamiento en campo, sistemas de telecontrol (RTU) y reparaciones especializadas. Muestra también su experiencia en generadoras renovables, estaciones transformadoras y empresas distribuidoras, y sus delegaciones en La Rioja y Catamarca. Un botón invita a contactar directamente a un ingeniero.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://anamariaflowers.com/" data-portfolio>
+                <img src="assets/home/anamaria-full.jpg" alt="Captura de la web de Ana Maria Flowers" loading="lazy">
+                <span class="arco-cap"><b>Ana Maria Flowers</b><small>Miami, Estados Unidos. Sitio dinámico</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Angela, la dueña de Ana María Flowers, en Miami, Estados Unidos, buscaba crear una tienda online que reflejara todos los detalles que transmite en cada arreglo floral.</p>
+                <p>Quería explicar cómo cada pieza es especial para cada momento: no se trata solo de vender flores, sino de acompañar un cumpleaños, un aniversario, una felicitación o una despedida.</p>
+                <p>Creamos una web donde cada arreglo tiene su descripción y puede elegirse por ocasión, desde peonías rosas y hortensias fucsia hasta rosas blancas y tulipanes color durazno. El pedido se resuelve en tres pasos: elegir el arreglo, contar los detalles por WhatsApp (destinatario, dirección, fecha y mensaje de la tarjeta) y recibirlo diseñado a mano y entregado con cuidado. La web está disponible en inglés, español y ruso.</p>
+                <p>Cada ocasión tiene su propio carácter: arreglos vibrantes y festivos para los cumpleaños, rosas y composiciones elegantes para los aniversarios y San Valentín, y una sección pensada para las condolencias.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://miyendj.plexiweb.app" data-portfolio>
+                <img src="assets/home/miy-full.jpg" alt="Captura de la web de M I Y E N dj" loading="lazy">
+                <span class="arco-cap"><b>M I Y E N dj</b><small>Río de Janeiro, Brasil. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>MIYEN es un DJ argentino de alcance internacional, nacido en Villa Carlos Paz y radicado en Río de Janeiro. Publicaba su contenido en una plataforma editable, como tantas que hay en internet, pero ese método es súper limitado.</p>
+                <p>Por eso decidió dar un paso hacia la profesionalización de su marketing digital: tener una web propia para presentarse como DJ y productor, con su música y su perfil en un solo lugar. Su bio lo resume así: sets atmosféricos, orgánicos e intensos, con grooves progresivos, para conectar mentes en la pista.</p>
+                <p>Como su sonido va desde el chill out hasta el psytrance, la web organiza sus sets en series, cada una con su propio estilo: arriba de todo está su último set, y debajo las series Deep Room, Rollercoaster y Casa House. Reúne además su bio, los shows y flyers, el rider técnico y los enlaces a sus redes.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://septimo.raabta7.org" data-portfolio>
+                <img src="assets/home/marcoantonioseptimo-full.jpg" alt="Captura de la web de Marco Antonio Séptimo" loading="lazy">
+                <span class="arco-cap"><b>Marco Antonio Séptimo</b><small>Córdoba, Argentina. Marca personal</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Marco Antonio Séptimo es escritor de Córdoba. Creamos su web de marca personal para destacar su figura y sus servicios, y para que la comunidad de lectores conozca su trayectoria, sus hitos y sus series de libros, con una sección dedicada a su biografía y sus credenciales.</p>
+                <p>En ella se encuentran sus libros, entre ellos La Comisaria Alonso, La Inefable, El Códice de los Tagarnas y Pandemic Hyperconnected, además de las obras de arte que comercializa, reunidas en una galería con su colección. También publica sus novedades y los próximos eventos.</p>
+                <p>Como además es gestor cultural, la web presenta sus cursos y charlas para escritores y sus servicios: asesoría en propiedad intelectual, consultoría para escritores y gestión y curaduría cultural. Desde el menú se llega a Espacio Raabta, la otra web que creamos al mismo tiempo, pensada para que más escritores de Argentina lleguen más lejos.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://ilhagrandeaventura.plexiweb.app/" data-portfolio>
+                <img src="assets/home/ilha-full.jpg" alt="Captura de la web de Ilha Grande" loading="lazy">
+                <span class="arco-cap"><b>Ilha Grande</b><small>Ilha Grande, Brasil. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Ilha Grande Aventura es una empresa de experiencias únicas en Ilha Grande, Río de Janeiro, Brasil: trekking hasta el punto más alto de la isla y remadas en canoa hawaiana para vivir la bioluminiscencia, una de las experiencias más increíbles que puede vivir una persona y que solo se da en contados puntos del planeta.</p>
+                <p>Franco Raffaeli, quien lidera la empresa, quería transmitir esa experiencia única desde el momento en que un visitante entra a su plataforma digital.</p>
+                <p>Creamos una web que presenta los tours del mar y de la montaña: la canoa hawaiana, con salidas de bioluminiscencia, amanecer y atardecer, y la subida guiada de noche al Pico do Papagaio para ver salir el sol desde la cima. Cada tour explica el punto de encuentro, qué llevar y qué incluye, y se reserva por WhatsApp. En el tour de bioluminiscencia los grupos son chicos, de hasta 6 personas con un instructor, y no hace falta experiencia.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://clubandinovcp.plexiweb.app/" data-portfolio>
+                <img src="assets/home/clubvcp-full.jpg" alt="Captura de la web de Club Andino VCP" loading="lazy">
+                <span class="arco-cap"><b>Club Andino VCP</b><small>Club de escalada y trekking</small></span>
+              </a>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://verdeaguabebes.plexi.com.ar" data-portfolio>
+                <img src="assets/home/vergeaguabebes-full.jpg" alt="Captura de la web de Verge Agua Bebés" loading="lazy">
+                <span class="arco-cap"><b>Verge Agua Bebés</b><small>Córdoba, Argentina. Tienda online</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Magalí Farías es una emprendedora de Córdoba como tantas en Argentina: se animó a emprender y hoy tiene un retail online de ropa de bebés. Vende por WhatsApp e Instagram, y todas las semanas publica su contenido en redes.</p>
+                <p>Le iba bien, pero lo que más hacía era republicar y republicar. Cada vez que un cliente consultaba por un producto, tenía que compartir las mismas imágenes y los mismos precios, y cada consulta era a medida. Muchas ni siquiera terminaban en una venta.</p>
+                <p>Creamos una web a medida para su e-commerce, un catálogo online donde muestra toda la variedad de productos y los talles, explicados con lujo de detalles. Ofrece conjuntos de algodón para bebés y niños de 0 a 4 años, con guía de talles, carrito y envíos a todo el país. Así, lo único que le llega es un cliente que ya decidió, sin que ella ocupe su tiempo de trabajo en responder tantas consultas.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://verax-duediligence.pages.dev/" data-portfolio>
+                <img src="assets/home/verax-full.jpg" alt="Captura de la web de Verax Due Diligence" loading="lazy">
+                <span class="arco-cap"><b>Verax Due Diligence</b><small>Investigación y due diligence</small></span>
+              </a>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://rincondenina.plexi.com.ar/" data-portfolio>
+                <img src="assets/home/rincondenina-full.jpg" alt="Captura de la web de Rincón de Nina" loading="lazy">
+                <span class="arco-cap"><b>Rincón de Nina</b><small>Tanti, Córdoba. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Karina, de las cabañas de verano Rincón de Nina, nos contactó para que le hiciéramos una web a medida. Sentía que solo con Airbnb y Booking no lograba transmitir con claridad lo que su lugar representa, y quería más herramientas visuales para comunicarle al turista la calma que generan sus cabañas.</p>
+                <p>Preparamos un boceto y analizamos más de 20 webs de cabañas de Argentina, Estados Unidos y Francia. De esas referencias tomamos las herramientas que mejor comunican y las aplicamos en su web a medida.</p>
+                <p>La web muestra el lugar con una galería y sus puntos destacados (pileta privada, vista al jardín, WiFi gratis y estacionamiento), presenta a Kary como anfitriona y permite reservar directo con ella por WhatsApp o consultar la ficha en Booking. El resultado transmite lo que ella buscaba: un rincón de calma y descanso en las Sierras de Córdoba.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://gestion.plexi.com.ar" data-portfolio>
+                <img src="assets/home/gest-full.jpg" alt="Captura de la web de Plexi Gestión" loading="lazy">
+                <span class="arco-cap"><b>Plexi Gestión</b><small>Asesoramiento de administración</small></span>
+              </a>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://uziel44.github.io/datovivo" data-portfolio>
+                <img src="assets/home/dato-full.jpg" alt="Captura de la web de Datovivo" loading="lazy">
+                <span class="arco-cap"><b>Datovivo</b><small>Blog de análisis estadísticos</small></span>
+              </a>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://uziel44.github.io/betty/" data-portfolio>
+                <img src="assets/home/betty-full.jpg" alt="Captura de la web de Betty Tejidos" loading="lazy">
+                <span class="arco-cap"><b>Betty Tejidos</b><small>Córdoba, Argentina. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Betty es la web de Beatriz, que teje a mano en telar mantas, bufandas, pashminas, ruanas y sacos de lana pura, siempre a pedido, en Córdoba. Creamos una página que cuenta el oficio y permite encargar una pieza: «Tejido a mano, hilo por hilo».</p>
+                <p>La web explica el proceso desde el principio: cada pieza empieza con la urdimbre, montada a mano, y lleva entre una y dos semanas de trabajo, con los flecos anudados uno por uno. Presenta a Beatriz detrás del telar: elige la lana, monta el telar y teje despacio hasta que la pieza queda lista para viajar a su nuevo dueño.</p>
+                <p>Para encargar hay tres pasos: elegir pieza, color y tamaño; Beatriz la teje; y se envía a todo el país. Cada tipo de pieza tiene su botón para consultar por WhatsApp, donde también se conversan el precio y la entrega, y una sección de preguntas frecuentes sobre tiempos, cuidado de la lana, envíos y formas de pago.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://usados.plexi.com.ar" data-portfolio>
+                <img src="assets/home/ventausadoshernan-full.jpg" alt="Captura de la web de Venta Usados Hernán" loading="lazy">
+                <span class="arco-cap"><b>Venta Usados Hernán</b><small>Venta de usados</small></span>
+              </a>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://herreriaolmedo.plexi.com.ar" data-portfolio>
+                <img src="assets/home/herreriaolmedo-full.jpg" alt="Captura de la web de Herrería Olmedo" loading="lazy">
+                <span class="arco-cap"><b>Herrería Olmedo</b><small>Argentina. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Herrería Olmedo fabrica a medida portones, rejas, escaleras, barandas y muebles de hierro y madera. Creamos una web de una sola página con una promesa simple, «la medida la ponés vos»: van a la casa, toman las medidas y pasan el presupuesto sin cargo.</p>
+                <p>Muestra lo que fabrican en seis líneas: portones (corredizos, levadizos y de abrir), rejas y protecciones, escaleras y barandas, muebles de hierro y madera, techos y estructuras, y soldadura y reparaciones, cada una con su botón para consultar por WhatsApp. El trabajo destacado de la galería es un comedero elevado para mascotas, de hierro negro mate y madera.</p>
+                <p>También explica cómo trabajan en cuatro pasos: el cliente cuenta qué necesita, miden en su domicilio, reciben un presupuesto con precio cerrado y materiales definidos, y después fabrican e instalan con garantía. Además informa los materiales, hierro y acero inoxidable, y enlaza a su Instagram y su Facebook.</p>
+              </details>
+            </li>
+            <li class="arco-item">
+              <a class="arco-card" href="https://uziel44.github.io/vetpeirone/" data-portfolio>
+                <img src="assets/home/vetpeirone.jpg" alt="Captura de la web de Veterinaria Dr. Peirone" loading="lazy">
+                <span class="arco-cap"><b>Veterinaria Dr. Peirone</b><small>General Deheza, Córdoba. Landing page</small></span>
+              </a>
+              <details class="arco-historia">
+                <summary>Leer su historia</summary>
+                <p>Maximiliano Peirone es veterinario en el sur de Córdoba, Argentina. Su principal medio digital es Instagram, donde publica su trabajo y sus servicios, y decidió dar un paso más: tener su propia web.</p>
+                <p>Creamos la web de la Veterinaria Dr. Peirone, de General Deheza, que reúne en un solo lugar lo que publica en sus redes: los servicios que ofrece (consultas, cirugía y castración, ecografía y diagnóstico, vacunas y desparasitación, y atención de caballos, cerdos y ovejas), los alimentos y productos, y los casos clínicos de sus pacientes, con cómo evolucionaron con el tratamiento.</p>
+                <p>La web tiene botones para pedir turno por WhatsApp o llamar ahora, y muestra la dirección y el contacto de la veterinaria. Atiende perros, gatos y animales de campo, y explica cada paso a quien la consulta. Mantiene además el vínculo con su Instagram, donde sigue compartiendo casos reales y consejos para cuidar a los animales.</p>
+              </details>
+            </li>
+            <!-- Pendiente: FreddTur (https://freddtur.plexiweb.app, agencia de viajes) no está porque
+                 assets/home/freddtur.png no existe todavía. Se puede crear desde el panel (solapa Tarjetas). -->
+          </ol>
         </div>
       </div>
     </section>
@@ -618,6 +712,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
   </div>
 
+  <!-- arco.js y efectos.js van antes de Lenis (que viene de un CDN): los scripts diferidos corren en orden y, si el
+       CDN tarda, la portada no tiene por qué esperarlo. -->
+  <script src="js/arco.js" defer></script>
+  <script src="js/efectos.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.min.js" defer></script>
   <script src="js/metricas.js" defer></script>
   <script src="js/script.js" defer></script>

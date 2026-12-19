@@ -8,7 +8,7 @@ const path = require('node:path');
 const bcrypt = require('bcryptjs');
 
 const { createApp } = require('../server');
-const { createCardStore } = require('../lib/cards');
+const { cleanStory, createCardStore } = require('../lib/cards');
 
 const silent = { info() {}, warn() {}, error() {} };
 const PNG = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(32, 1)]);
@@ -25,6 +25,63 @@ test('semilla: sin ediciones el panel ve las 15 tarjetas y la landing recibe cus
   assert.equal(v.custom, false);
   assert.equal(v.cards.length, 15);
   assert.deepEqual(store.publicView(), { custom: false });
+});
+
+test('semilla: el lugar y la historia de cada tarjeta respetan los mismos límites que el panel', () => {
+  const cards = createCardStore({ dataDir: tmp('seedfields') }).view().cards;
+  const withStory = cards.filter((c) => c.story);
+  assert.ok(withStory.length > 0, 'la semilla trae historias');
+  for (const c of cards) {
+    assert.ok(c.place.length <= 100, `${c.title}: lugar demasiado largo`);
+    assert.equal(cleanStory(c.story), c.story, `${c.title}: la historia tiene que estar ya limpia`);
+  }
+  assert.ok(withStory.every((c) => c.place), 'toda tarjeta con historia tiene lugar y tipo de web');
+});
+
+test('lugar e historia: se limpian, se guardan, se validan y se pueden vaciar', async () => {
+  const store = createCardStore({ dataDir: tmp('fields') });
+  const saved = await store.create(card({ place: '  Tanti,   Córdoba. Landing page ', story: 'Uno\r\n\r\n\r\nDos\n   Tres  \n' }));
+  assert.equal(saved.place, 'Tanti, Córdoba. Landing page');
+  assert.equal(saved.story, 'Uno\n\nDos\n\nTres');
+  const bare = await store.create(card());
+  assert.equal(bare.place, '');
+  assert.equal(bare.story, '');
+  const bad = (over, field) => assert.rejects(store.create(card(over)), (e) => e.status === 400 && e.field === field);
+  await bad({ place: 'x'.repeat(101) }, 'Lugar y tipo de web');
+  await bad({ place: 5 }, 'Lugar y tipo de web');
+  await bad({ story: 'x'.repeat(2501) }, 'Historia');
+  await bad({ story: ['no', 'es', 'texto'] }, 'Historia');
+  assert.equal((await store.create(card({ story: 'x'.repeat(2500) }))).story.length, 2500);
+  const emptied = await store.update(saved.id, card({ place: 'Otro lugar', story: '' }));
+  assert.equal(emptied.place, 'Otro lugar');
+  assert.equal(emptied.story, '');
+});
+
+test('tarjetas guardadas antes de los campos nuevos toman lugar e historia de la semilla por link; lo guardado a propósito manda', () => {
+  const withStory = createCardStore({ dataDir: tmp('fb-seed') }).view().cards.find((c) => c.story);
+  const sameSite = `HTTP://WWW.${withStory.link.replace(/^https?:\/\//i, '').replace(/\/+$/, '')}/?utm=x`;
+  const dir = tmp('fallback');
+  const base = { description: '', image: withStory.image, tall: false };
+  fs.writeFileSync(
+    path.join(dir, 'cards.json'),
+    JSON.stringify({
+      cards: [
+        { id: 'c_old0000001', title: withStory.title, link: sameSite, ...base },
+        { id: 'c_empty00001', title: 'Vaciada', link: withStory.link, place: '', story: '', ...base },
+        { id: 'c_other00001', title: 'Otra', link: 'https://otra-web.com', ...base },
+      ],
+    }),
+  );
+  const store = createCardStore({ dataDir: dir });
+  for (const cards of [store.view().cards, store.publicView().cards]) {
+    const [old, emptied, other] = cards;
+    assert.equal(old.story, withStory.story, 'la tarjeta vieja toma la historia de la semilla (aunque el link varíe)');
+    assert.equal(old.place, withStory.place);
+    assert.equal(emptied.story, '', 'una historia vaciada a propósito no vuelve');
+    assert.equal(emptied.place, '');
+    assert.equal(other.story, '', 'sin tarjeta igual en la semilla queda vacía, pero la clave existe');
+    assert.equal(other.place, '');
+  }
 });
 
 test('la primera edición guarda todo (semilla + cambio) y la landing pasa a recibir custom:true', async () => {
@@ -233,4 +290,24 @@ test('errores de validación llegan como JSON con el campo y un mensaje legible'
   assert.equal(body.code, 'dato_invalido');
   assert.equal(body.field, 'link');
   assert.match(body.error, /http/);
+});
+
+test('la landing recibe lugar e historia; una historia larga con tildes entra en el pedido del panel', async () => {
+  const story = 'ñ'.repeat(2500); // 5000 bytes: no cabía en el límite de 4 KB de las rutas públicas
+  const res = await send('/api/admin/cards', { method: 'POST', json: card({ title: 'Con historia', place: 'Córdoba, Argentina. Landing page', story }) });
+  assert.equal(res.status, 201);
+  const created = await res.json();
+  assert.equal(created.place, 'Córdoba, Argentina. Landing page');
+  assert.equal(created.story, story);
+
+  const pub = await (await send('/api/cards', { auth: false })).json();
+  const found = pub.cards.find((c) => c.id === created.id);
+  assert.equal(found.place, 'Córdoba, Argentina. Landing page');
+  assert.equal(found.story, story);
+  assert.ok(pub.cards.every((c) => typeof c.place === 'string' && typeof c.story === 'string'), 'todas las tarjetas traen las dos claves');
+  assert.ok(pub.cards.some((c) => c.story && c.id !== created.id), 'las tarjetas de la semilla traen su historia');
+
+  const tooBig = await send('/api/admin/cards', { method: 'POST', json: card({ story: 'ñ'.repeat(2500), description: 'x'.repeat(20000) }) });
+  assert.equal(tooBig.status, 413, 'el pedido sigue teniendo un tope');
+  assert.equal((await send(`/api/admin/cards/${created.id}`, { method: 'DELETE' })).status, 200);
 });

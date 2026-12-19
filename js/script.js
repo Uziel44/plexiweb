@@ -2,15 +2,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const lenis = initSmoothScroll();
   initMobileNav();
   initPriceDetails();
-  const portfolioColumns = initPortfolioColumns();
-  initPortfolioScrollCards();
   initCookieBanner();
   initRevealAnimations();
   initParallax(lenis);
   initShowcaseVideo();
   const shortsCarousel = initShortsCarousel();
   // Sin await: la web ya está pintada con el HTML; si el panel guardó tarjetas o videos propios, se reemplazan al llegar.
-  renderPortfolioFromPanel(portfolioColumns);
+  renderPortfolioFromPanel();
   renderShortsFromPanel(shortsCarousel);
 });
 
@@ -135,10 +133,10 @@ function initRevealAnimations() {
 
 /**
  * Parallax en elementos marcados con data-parallax="0.2" (intensidad; negativo
- * invierte la dirección). Usado por el showcase de portfolio (4 columnas a
- * distinta velocidad, igual que tiendanube.com) y queda disponible para
- * cualquier otro elemento. Se desactiva con movimiento reducido. Si Lenis
- * está activo se engancha a su evento de scroll; si no, usa el scroll nativo.
+ * invierte la dirección). Hoy no lo usa ningún elemento (el portfolio dejó las
+ * 4 columnas por el arco de js/arco.js) pero queda disponible para cualquier
+ * otro. Se desactiva con movimiento reducido. Si Lenis está activo se engancha
+ * a su evento de scroll; si no, usa el scroll nativo.
  * @param {object|null} lenis
  */
 function initParallax(lenis) {
@@ -180,61 +178,14 @@ function initParallax(lenis) {
 }
 
 /**
- * Portfolio en tablet y mobile (≤900px): de 4 columnas a 2, con las cards
- * repartidas en partes iguales (7 + 6 con las 13 webs actuales). Las cards de
- * la 3ª y la 4ª columna se pasan de a una a la 1ª y a la 2ª, y esas columnas se
- * ocultan. Al ensanchar la pantalla cada card vuelve a su columna original.
- * Agregar una card nueva en el HTML sigue bastando: no hace falta tocar este JS.
- * Devuelve { refresh() } para volver a leer las cards cuando renderPortfolioFromPanel las reemplaza.
- * @returns {{refresh: function}|null}
- */
-function initPortfolioColumns() {
-  const cols = Array.from(document.querySelectorAll('.portfolio-col'));
-  if (cols.length < 3) return null;
-
-  // Columna original de cada card, para poder deshacer el reparto.
-  const collect = () => cols.flatMap((col, colIndex) =>
-    Array.from(col.children).map((card) => ({ card, colIndex })),
-  );
-  let entries = collect();
-  const mobileQuery = window.matchMedia('(max-width: 900px)');
-
-  const layout = () => {
-    const isMobile = mobileQuery.matches;
-    let extra = 0;
-    entries.forEach(({ card, colIndex }) => {
-      let target = colIndex;
-      if (isMobile && colIndex >= 2) {
-        target = extra % 2;
-        extra += 1;
-      }
-      cols[target].appendChild(card);
-    });
-    cols.slice(2).forEach((col) => { col.hidden = isMobile; });
-  };
-
-  layout();
-  mobileQuery.addEventListener('change', layout);
-
-  return {
-    refresh() {
-      entries = collect();
-      layout();
-    },
-  };
-}
-
-/**
  * Tarjetas del portfolio editables desde el panel (/admin.html, solapa "Tarjetas"). El HTML de la web trae las
- * cards de siempre; si el panel guardó una lista propia (GET /api/cards -> custom:true) se reemplazan por esa,
- * repartidas de a una por columna en el orden del panel (la 1ª a la columna 1, la 2ª a la 2ª, ... la 5ª otra vez a
- * la 1ª). Si no hay lista guardada, el backend no responde o la web se abre sin servidor, queda el HTML tal cual.
- * Todo se arma con textContent/atributos (nada de innerHTML) y solo se aceptan links http(s).
- * @param {{refresh: function}|null} columns resultado de initPortfolioColumns()
+ * tarjetas de siempre; si el panel guardó una lista propia (GET /api/cards -> custom:true) se reemplazan por esa,
+ * en el orden del panel y con su lugar y su historia. Las dibuja el arco (js/arco.js, window.PortfolioArco):
+ * acá solo se trae la lista. Si no hay lista guardada, el backend no responde o la web se abre sin servidor,
+ * queda el HTML tal cual.
  */
-async function renderPortfolioFromPanel(columns) {
-  const cols = Array.from(document.querySelectorAll('.portfolio-col'));
-  if (!columns || !cols.length || location.protocol === 'file:') return;
+async function renderPortfolioFromPanel() {
+  if (!window.PortfolioArco || location.protocol === 'file:') return;
 
   let data;
   try {
@@ -249,33 +200,7 @@ async function renderPortfolioFromPanel(columns) {
   }
   if (!data || data.custom !== true || !Array.isArray(data.cards) || !data.cards.length) return;
 
-  const fragments = cols.map(() => document.createDocumentFragment());
-  data.cards.forEach((card, i) => {
-    if (!card || typeof card.image !== 'string' || typeof card.title !== 'string') return;
-    const hasLink = typeof card.link === 'string' && /^https?:\/\//i.test(card.link);
-    const el = document.createElement(hasLink ? 'a' : 'div');
-    el.className = card.tall ? 'portfolio-card portfolio-card--scroll' : 'portfolio-card';
-    if (hasLink) el.href = card.link;
-
-    const img = document.createElement('img');
-    img.src = `/${card.image.replace(/^\/+/, '')}`;
-    img.alt = card.title;
-    img.loading = 'lazy';
-    el.appendChild(img);
-
-    if (card.description) {
-      const desc = document.createElement('div');
-      desc.className = 'portfolio-desc';
-      desc.textContent = card.description;
-      el.appendChild(desc);
-    }
-    fragments[i % cols.length].appendChild(el);
-  });
-
-  cols.forEach((col, i) => col.replaceChildren(fragments[i]));
-  columns.refresh();
-  initPortfolioScrollCards();
-  window.dispatchEvent(new Event('resize')); // el parallax recalcula con la nueva altura de las columnas
+  window.PortfolioArco.setCards(data.cards);
 }
 
 /**
@@ -291,7 +216,7 @@ function initShowcaseVideo() {
   const start = Date.now();
   const timer = window.setInterval(() => {
     // Se buscan en cada vuelta porque renderPortfolioFromPanel puede reemplazarlas.
-    const pending = Array.from(document.querySelectorAll('.portfolio-card img')).some((img) => {
+    const pending = Array.from(document.querySelectorAll('.arco-card img')).some((img) => {
       if (img.complete) return false;
       const r = img.getBoundingClientRect();
       return r.height > 0 && r.top < window.innerHeight && r.bottom > 0;
@@ -300,22 +225,6 @@ function initShowcaseVideo() {
     window.clearInterval(timer);
     video.play().catch(() => {}); // si el navegador no deja (ahorro de batería), queda el poster
   }, 250);
-}
-
-/**
- * Cards de portfolio con captura full-page larga (".portfolio-card--scroll"):
- * en desktop el recorrido de arriba a abajo ya lo hace ":hover" en CSS. En
- * touch no hay hover sostenido, así que acá se activa con el dedo apoyado
- * (touchstart) y se corta al soltar o cancelar (touchend/touchcancel).
- */
-function initPortfolioScrollCards() {
-  document.querySelectorAll('.portfolio-card--scroll').forEach((card) => {
-    if (card.dataset.touchBound) return; // se vuelve a llamar cuando el panel reemplaza las cards
-    card.dataset.touchBound = '1';
-    card.addEventListener('touchstart', () => card.classList.add('is-scrolling'), { passive: true });
-    card.addEventListener('touchend', () => card.classList.remove('is-scrolling'));
-    card.addEventListener('touchcancel', () => card.classList.remove('is-scrolling'));
-  });
 }
 
 /**

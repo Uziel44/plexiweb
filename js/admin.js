@@ -7,7 +7,7 @@
   const MAX_WIDTH = 900;     // ancho máximo de la imagen subida, en píxeles (las tarjetas se ven a ~300 px)
   const MAX_HEIGHT = 6000;   // alto máximo: las capturas de toda la página son muy largas
   const IMG_QUALITY = 0.82;
-  const TALL_RATIO = 1.6;    // alto/ancho desde el que se sugiere "imagen larga" (efecto de deslizamiento)
+  const STORY_MAX = 2500;    // caracteres de la historia (el mismo tope que valida el servidor, ya con los párrafos separados por una línea en blanco)
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const el = (tag, className, text) => {
@@ -172,6 +172,7 @@
     'precio-reunion': 'Precios: “Coordinar una reunión”',
     'bot-pedidos': '“Quiero mi bot de pedidos”',
     tipos: 'Página “Tipos de web”',
+    cuestionario: 'Página de Instagram: resultado del cuestionario',
     otro: 'Otro enlace de WhatsApp',
   };
 
@@ -295,10 +296,12 @@
 
     const text = el('div', 'card-text');
     text.append(el('b', undefined, card.title));
-    if (card.description) text.append(el('span', 'muted small', card.description));
+    // Lo mismo que la web pone debajo del nombre: el lugar y, si no hay, el texto corto
+    const caption = card.place || card.description;
+    if (caption) text.append(el('span', 'muted small', caption));
     if (card.link) text.append(el('span', 'link small', card.link.replace(/^https?:\/\//, '')));
     else text.append(el('span', 'muted small', 'Sin link'));
-    if (card.tall) text.append(el('span', 'tag', 'Imagen larga'));
+    if (card.story) text.append(el('span', 'tag', 'Con historia'));
 
     const actions = el('div', 'card-actions');
     const mk = (label, aria, onClick, cls = 'btn ghost') => {
@@ -407,14 +410,31 @@
     image = null;
   }
 
+  // Largo de la historia como lo cuenta el servidor: cada línea con texto es un párrafo y se guardan separados por una línea en blanco.
+  const storyLength = (text) => text.split(/\r\n|\r|\n/).map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join('\n\n').length;
+  function countStory() {
+    const text = $('#f-historia').value.trim();
+    const chars = storyLength(text);
+    const words = text ? text.split(/\s+/).length : 0;
+    const out = $('#f-historia-cuenta');
+    out.textContent = chars > STORY_MAX
+      ? `${chars} de ${STORY_MAX} caracteres: la historia es muy larga, acórtela para poder guardar.`
+      : `${words} ${words === 1 ? 'palabra' : 'palabras'} · ${chars} de ${STORY_MAX} caracteres`;
+    out.classList.toggle('over', chars > STORY_MAX);
+    return chars;
+  }
+  $('#f-historia').addEventListener('input', countStory);
+
   function openEditor(card) {
     editing = card || null;
     releaseImage();
     $('#editor-titulo').textContent = card ? 'Editar tarjeta' : 'Nueva tarjeta';
     $('#f-titulo').value = card ? card.title : '';
+    $('#f-lugar').value = card ? card.place : '';
     $('#f-descripcion').value = card ? card.description : '';
     $('#f-link').value = card ? card.link : '';
-    $('#f-larga').checked = card ? card.tall : true;
+    $('#f-historia').value = card ? card.story : '';
+    countStory();
     image = card ? { url: card.image } : null;
     setPreview(card ? imgSrc(card.image) : null);
     $('#f-imagen-label').textContent = card ? 'Cambiar imagen' : 'Elegir imagen';
@@ -448,7 +468,7 @@
         ctx.drawImage(img, 0, 0, w, h);
         let blob = await toBlob(canvas, 'image/webp');
         if (!blob || blob.type !== 'image/webp') blob = await toBlob(canvas, 'image/jpeg');
-        blob ? resolve({ blob, ratio: h / w }) : reject(new Error('blob'));
+        blob ? resolve(blob) : reject(new Error('blob'));
       };
       img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('img')); };
       img.src = url;
@@ -463,13 +483,12 @@
     const original = msg.textContent;
     msg.textContent = 'Preparando la imagen…';
     try {
-      const { blob, ratio } = await prepareImage(file);
+      const blob = await prepareImage(file);
       releaseImage();
       image = { blob, preview: URL.createObjectURL(blob) };
       setPreview(image.preview);
-      $('#f-larga').checked = ratio >= TALL_RATIO; // las capturas largas se deslizan; las normales no
       eMsg.textContent = '';
-      msg.textContent = `Imagen lista (${Math.max(1, Math.round(blob.size / 1024))} KB). Si es una captura larga, queda marcado el deslizamiento.`;
+      msg.textContent = `Imagen lista (${Math.max(1, Math.round(blob.size / 1024))} KB).`;
     } catch (_) {
       msg.textContent = original;
       eMsg.textContent = 'No pudimos leer ese archivo. Pruebe con una imagen JPG, PNG o WebP.';
@@ -482,6 +501,7 @@
     const title = $('#f-titulo').value.trim();
     if (!title) { eMsg.textContent = 'Ponga un título.'; $('#f-titulo').focus(); return; }
     if (!image) { eMsg.textContent = 'Elija una imagen para la tarjeta.'; return; }
+    if (countStory() > STORY_MAX) { eMsg.textContent = `La historia puede tener hasta ${STORY_MAX} caracteres: acórtela para guardar.`; $('#f-historia').focus(); return; }
 
     saving = true;
     const isNew = !editing; // el diálogo vacía `editing` al cerrarse: se anota antes
@@ -497,10 +517,12 @@
       }
       const payload = {
         title,
+        place: $('#f-lugar').value,
         description: $('#f-descripcion').value,
         link: $('#f-link').value,
+        story: $('#f-historia').value,
         image: path,
-        tall: $('#f-larga').checked,
+        tall: !isNew && editing.tall === true, // el carrusel en arco ya no usa "imagen larga": se conserva lo guardado
       };
       const saved = !isNew
         ? await api(`/api/admin/cards/${encodeURIComponent(editing.id)}`, { method: 'PUT', json: payload })

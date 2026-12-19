@@ -1,6 +1,7 @@
 'use strict';
 
-// Tarjetas del portfolio ("Nuestro Portfolio" de la landing): imagen + título + descripción + link.
+// Tarjetas del portfolio ("Nuestro Portfolio" de la landing): imagen + título + descripción + link, más el lugar y
+// tipo de web ("Tanti, Córdoba. Landing page") y la historia del cliente (párrafos separados por una línea en blanco).
 // Se guardan en data/cards.json (escritura atómica, una a la vez) y las imágenes subidas desde el panel en
 // data/uploads/ con nombre aleatorio. Mientras nadie edite nada, cards.json no existe y se muestran las tarjetas
 // de seed-cards.json (las mismas que trae el HTML de la web): el panel arranca con lo que ya hay publicado.
@@ -24,6 +25,8 @@ const invalid = (message, field) => new AdminError(400, 'dato_invalido', message
 const MAX_CARDS = 40;
 const TITLE_MAX = 80;
 const DESCRIPTION_MAX = 140;
+const PLACE_MAX = 100;
+const STORY_MAX = 2500; // unas 150 palabras son ~1000 caracteres: de sobra para una historia más larga
 const LINK_MAX = 300;
 // Imágenes que ya están en el repo (assets/home/) o subidas desde el panel (uploads/, nombre aleatorio).
 const STATIC_IMAGE = /^assets\/home\/[\w-][\w.-]{0,119}\.(?:webp|jpe?g|png|avif)$/i;
@@ -48,6 +51,46 @@ function cleanText(value, label, max, { required = false } = {}) {
   if (required && !text) throw invalid(`${label}: es obligatorio.`, label);
   if (text.length > max) throw invalid(`${label}: puede tener hasta ${max} caracteres.`, label);
   return text;
+}
+
+// La historia es texto en párrafos: cada línea no vacía es un párrafo y se guardan separados por una línea en blanco,
+// así la landing los parte siempre igual aunque se haya escrito con un solo Enter o con varios.
+function cleanStory(value) {
+  if (value === undefined || value === null) return '';
+  if (typeof value !== 'string') throw invalid('Historia: tiene que ser texto.', 'Historia');
+  const story = value
+    .split(/\r\n|\r|\n/)
+    .map((line) => line.replace(/\s+/g, ' ').trim())
+    .filter(Boolean)
+    .join('\n\n');
+  if (story.length > STORY_MAX) throw invalid(`Historia: puede tener hasta ${STORY_MAX} caracteres.`, 'Historia');
+  return story;
+}
+
+// Misma web aunque cambie el "https://", el "www.", la barra final o lo que sigue a ? y #.
+const linkKey = (link) =>
+  String(link || '')
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\//, '')
+    .replace(/^www\./, '')
+    .replace(/[?#].*$/, '')
+    .replace(/\/+$/, '');
+
+// Las tarjetas guardadas antes de que existieran "Lugar y tipo de web" e "Historia" no traen esas claves: si la
+// semilla tiene una tarjeta con el mismo link, toman de ahí lo que les falta. Una tarjeta que ya tiene la clave
+// (aunque esté vacía) manda: así se puede vaciar una historia desde el panel y no vuelve sola.
+// Siempre devuelve las dos claves como texto, para que la landing y el panel no tengan que revisar si existen.
+function completeFields(cards, seedCards) {
+  const seedByLink = new Map(seedCards.filter((card) => card.link).map((card) => [linkKey(card.link), card]));
+  return cards.map((card) => {
+    const seed = seedByLink.get(linkKey(card.link));
+    return {
+      ...card,
+      place: card.place ?? seed?.place ?? '',
+      story: card.story ?? seed?.story ?? '',
+    };
+  });
 }
 
 // Vacío = tarjeta sin enlace. Sin "https://" se lo agrega; solo http(s): nada de javascript: ni data:.
@@ -123,6 +166,8 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
       link: cleanLink(input.link),
       image: checkImage(input.image),
       tall: input.tall === true,
+      place: cleanText(input.place, 'Lugar y tipo de web', PLACE_MAX),
+      story: cleanStory(input.story),
     };
   }
 
@@ -140,13 +185,13 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
     // Para el panel: siempre hay lista (semilla si nadie editó). `custom` dice si ya se editó alguna vez.
     view() {
       const stored = readStored();
-      return { custom: stored !== null, cards: stored ?? readSeed() };
+      return { custom: stored !== null, cards: completeFields(stored ?? readSeed(), readSeed()) };
     },
 
     // Para la landing: solo manda las tarjetas si se editaron; si no, la web deja su HTML tal cual.
     publicView() {
       const stored = readStored();
-      return stored === null ? { custom: false } : { custom: true, cards: stored };
+      return stored === null ? { custom: false } : { custom: true, cards: completeFields(stored, readSeed()) };
     },
 
     create: (input) =>
@@ -200,4 +245,4 @@ function createCardStore({ dataDir, seedPath = path.join(__dirname, 'seed-cards.
   };
 }
 
-module.exports = { AdminError, cleanText, createCardStore, imageExtension };
+module.exports = { AdminError, cleanStory, cleanText, createCardStore, imageExtension };

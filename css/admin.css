@@ -59,10 +59,11 @@ h2 { font-size: 1.4rem; }
 .login-box { max-width: 380px; margin: 48px auto; background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; }
 .login-box h1 { font-size: 1.6rem; margin-bottom: 18px; }
 label { display: block; font-size: .82rem; font-weight: 600; margin: 14px 0 5px; }
-input[type=text], input[type=password] {
+input[type=text], input[type=password], textarea {
   width: 100%; font: inherit; font-size: .95rem; color: var(--ink);
   background: var(--white); border: 1px solid #b9bfc9; border-radius: 8px; padding: 10px 12px; min-height: 44px;
 }
+textarea { display: block; min-height: 160px; line-height: 1.55; resize: vertical; }
 
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
 
@@ -109,8 +110,8 @@ input[type=text], input[type=password] {
 .btn.file { display: inline-flex; align-items: center; margin: 0; }
 .btn.icon { padding: 6px 0; width: 38px; font-size: 1.05rem; }
 textarea, input[type=text] { font: inherit; }
-.check { display: flex; align-items: center; gap: 8px; font-weight: 400; margin-top: 16px; font-size: .92rem; }
-.check input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.count { margin: 4px 0 0; text-align: right; font-variant-numeric: tabular-nums; }
+.count.over { color: var(--signal); font-weight: 600; }
 
 /* ---------- Lista de tarjetas ---------- */
 .card-list { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
@@ -153,6 +154,9 @@ textarea, input[type=text] { font: inherit; }
 .dlg h2 { margin-bottom: 4px; }
 .small-dlg { width: min(400px, calc(100vw - 20px)); }
 .dlg-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+/* En los diálogos con formulario la fila de botones queda pegada abajo: el editor de tarjetas es más alto que una pantalla de notebook
+   y "Guardar" tiene que estar siempre a mano. (El diálogo de confirmar tiene su propio relleno y la dejaría tapando el texto.) */
+.dlg form .dlg-actions { margin: 14px -22px -22px; padding: 12px 22px 22px; position: sticky; bottom: 0; background: var(--white); border-top: 1px solid var(--line); }
 .pic-row { display: flex; gap: 14px; align-items: flex-start; }
 .pic { flex: none; width: 120px; height: 150px; border-radius: 10px; overflow: hidden; background: var(--bg); border: 1px dashed #b9bfc9; display: grid; place-items: center; font-size: .75rem; color: var(--muted); }
 .pic img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }

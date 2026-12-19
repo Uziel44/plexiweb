@@ -20,15 +20,27 @@ uno necesita su propio `git add` / `commit` / `push`.
 
 Las tres cards del portfolio tienen **estructura HTML distinta** entre sitios:
 
-- **AR**: sin `.portfolio-name` (el nombre del proyecto no se muestra, solo el
-  subtítulo). Sin `target="_blank"`. Imágenes `.png`/`.jpg` directo en
-  `assets/home/`.
+- **AR**: el portfolio es un **carrusel en arco** (`js/arco.js`), distinto de US y BR (que
+  siguen con `.portfolio-card`). Las tarjetas se cargan desde el panel
+  (`/admin.html` → Tarjetas: imagen, título, lugar y tipo de web, link e historia); el
+  HTML de `index.html` es la **semilla** (lo que se ve sin JavaScript o hasta que el
+  panel guarde algo) y debe coincidir con `server/lib/seed-cards.json` (que además trae
+  `place` y `story`). Imágenes `.png`/`.jpg`/`.webp` directo en `assets/home/`. Si hay que
+  agregar una tarjeta en la semilla, va así (el `<details>` solo si tiene historia):
   ```html
-  <a href="https://dominio.com" class="portfolio-card">
-    <img src="assets/home/archivo.jpg" alt="Nombre proyecto" loading="lazy">
-    <div class="portfolio-desc">Subtítulo corto en español</div>
-  </a>
+  <li class="arco-item">
+    <a class="arco-card" href="https://dominio.com" data-portfolio>
+      <img src="assets/home/archivo.jpg" alt="Captura de la web de Nombre" loading="lazy">
+      <span class="arco-cap"><b>Nombre</b><small>Ciudad, País. Tipo de web</small></span>
+    </a>
+    <details class="arco-historia">
+      <summary>Leer su historia</summary>
+      <p>Primer párrafo…</p>
+    </details>
+  </li>
   ```
+  La historia se escribe solo con lo que contó el dueño del proyecto: no se inventan
+  datos. Las tarjetas de US y BR no llevan historia.
 
 - **US**: con `.portfolio-name`, `target="_blank" rel="noopener"`, `width`/`height`
   explícitos, `decoding="async"`, e i18n: `data-i18n` en el subtítulo y
@@ -58,7 +70,7 @@ Las tres cards del portfolio tienen **estructura HTML distinta** entre sitios:
 ## Procedimiento al agregar una card nueva
 
 1. **Confirmar con el usuario** (si no lo dio ya): subtítulo/rubro en español,
-   y en qué columna/posición va. Traducir ese subtítulo a inglés y portugués
+   y en qué posición va (en AR, el orden del arco; en US y BR, la columna). Traducir ese subtítulo a inglés y portugués
    antes de tocar US y BR — no dejar el español en esos sitios.
 2. **Imagen fuente**: suele venir como archivo suelto en la raíz de uno de los
    tres repos. Copiarla a `assets/home/` de **cada uno de los tres repos** con
